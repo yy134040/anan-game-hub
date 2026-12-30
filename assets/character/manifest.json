@@ -1,6 +1,6 @@
 {
  "name": "安安主角资产包",
- "version": "1.2",
+ "version": "1.5",
  "basePath": "/anan-game-hub/assets/character/",
  "anchorNote": "anchor 为锚点在图片中的归一化坐标（0-1），游戏里把锚点对齐到角色站立点即可，脚底不飘。所有服装统一画布 720x1440、脚底锚点一致，切换不跳。",
  "characters": {
@@ -29,6 +29,100 @@
      },
      "desc": "指人特殊动作（原大厅主页图）"
     }
+   },
+   "walk": {
+    "desc": "4方向走路循环（蓝紫战术默认套装）。人物高约1120px（四方向等高防跳变），比idle小约19%，游戏显示时建议walk单独放大1.23倍与idle等高",
+    "fps": 8,
+    "w": 720,
+    "h": 1440,
+    "anchor": {
+     "x": 0.5,
+     "y": 0.986
+    },
+    "directions": {
+     "down": {
+      "frames": [
+       {
+        "file": "anan-walk-down-1.webp",
+        "fallback": "anan-walk-down-1.png"
+       },
+       {
+        "file": "anan-walk-down-2.webp",
+        "fallback": "anan-walk-down-2.png"
+       },
+       {
+        "file": "anan-walk-down-3.webp",
+        "fallback": "anan-walk-down-3.png"
+       },
+       {
+        "file": "anan-walk-down-4.webp",
+        "fallback": "anan-walk-down-4.png"
+       }
+      ]
+     },
+     "up": {
+      "frames": [
+       {
+        "file": "anan-walk-up-1.webp",
+        "fallback": "anan-walk-up-1.png"
+       },
+       {
+        "file": "anan-walk-up-2.webp",
+        "fallback": "anan-walk-up-2.png"
+       },
+       {
+        "file": "anan-walk-up-3.webp",
+        "fallback": "anan-walk-up-3.png"
+       },
+       {
+        "file": "anan-walk-up-4.webp",
+        "fallback": "anan-walk-up-4.png"
+       }
+      ]
+     },
+     "left": {
+      "frames": [
+       {
+        "file": "anan-walk-left-1.webp",
+        "fallback": "anan-walk-left-1.png"
+       },
+       {
+        "file": "anan-walk-left-2.webp",
+        "fallback": "anan-walk-left-2.png"
+       },
+       {
+        "file": "anan-walk-left-3.webp",
+        "fallback": "anan-walk-left-3.png"
+       },
+       {
+        "file": "anan-walk-left-4.webp",
+        "fallback": "anan-walk-left-4.png"
+       }
+      ]
+     },
+     "right": {
+      "frames": [
+       {
+        "file": "anan-walk-right-1.webp",
+        "fallback": "anan-walk-right-1.png"
+       },
+       {
+        "file": "anan-walk-right-2.webp",
+        "fallback": "anan-walk-right-2.png"
+       },
+       {
+        "file": "anan-walk-right-3.webp",
+        "fallback": "anan-walk-right-3.png"
+       },
+       {
+        "file": "anan-walk-right-4.webp",
+        "fallback": "anan-walk-right-4.png"
+       }
+      ]
+     }
+    },
+    "diagonalNote": "斜方向映射：左上/左下用 left，右上/右下用 right（第三种方案，未单独生成斜向）",
+    "frameNote": "每方向4帧循环：1迈左脚/对角步、2并拢过渡、3迈右脚/反侧对角步、4并拢过渡；按8fps循环播放"
    }
   },
   "dog": {
@@ -45,7 +139,136 @@
      },
      "desc": "站立威严（大厅主页同款）"
     }
-   }
+   },
+   "walk": {
+    "desc": "4方向四足走路循环（四足着地，绝不双足站立/拟人化）",
+    "fps": 8,
+    "w": 1000,
+    "h": 1000,
+    "anchor": {
+     "x": 0.5,
+     "y": 0.97
+    },
+    "directions": {
+     "down": {
+      "frames": [
+       {
+        "file": "dog-walk-down-1.webp",
+        "fallback": "dog-walk-down-1.png"
+       },
+       {
+        "file": "dog-walk-down-2.webp",
+        "fallback": "dog-walk-down-2.png"
+       },
+       {
+        "file": "dog-walk-down-3.webp",
+        "fallback": "dog-walk-down-3.png"
+       },
+       {
+        "file": "dog-walk-down-4.webp",
+        "fallback": "dog-walk-down-4.png"
+       }
+      ]
+     },
+     "up": {
+      "frames": [
+       {
+        "file": "dog-walk-up-1.webp",
+        "fallback": "dog-walk-up-1.png"
+       },
+       {
+        "file": "dog-walk-up-2.webp",
+        "fallback": "dog-walk-up-2.png"
+       },
+       {
+        "file": "dog-walk-up-3.webp",
+        "fallback": "dog-walk-up-3.png"
+       },
+       {
+        "file": "dog-walk-up-4.webp",
+        "fallback": "dog-walk-up-4.png"
+       }
+      ]
+     },
+     "left": {
+      "frames": [
+       {
+        "file": "dog-walk-left-1.webp",
+        "fallback": "dog-walk-left-1.png"
+       },
+       {
+        "file": "dog-walk-left-2.webp",
+        "fallback": "dog-walk-left-2.png"
+       },
+       {
+        "file": "dog-walk-left-3.webp",
+        "fallback": "dog-walk-left-3.png"
+       },
+       {
+        "file": "dog-walk-left-4.webp",
+        "fallback": "dog-walk-left-4.png"
+       }
+      ]
+     },
+     "right": {
+      "frames": [
+       {
+        "file": "dog-walk-right-1.webp",
+        "fallback": "dog-walk-right-1.png"
+       },
+       {
+        "file": "dog-walk-right-2.webp",
+        "fallback": "dog-walk-right-2.png"
+       },
+       {
+        "file": "dog-walk-right-3.webp",
+        "fallback": "dog-walk-right-3.png"
+       },
+       {
+        "file": "dog-walk-right-4.webp",
+        "fallback": "dog-walk-right-4.png"
+       }
+      ]
+     }
+    },
+    "diagonalNote": "斜方向映射：左上/左下用 left，右上/右下用 right（第三种方案，未单独生成斜向）",
+    "frameNote": "每方向4帧循环：1迈左脚/对角步、2并拢过渡、3迈右脚/反侧对角步、4并拢过渡；按8fps循环播放"
+   },
+   "stages": [
+    {
+     "stage": 1,
+     "id": "puppy",
+     "name": "幼犬",
+     "file": "dog-stage1.webp",
+     "fallback": "dog-stage1.png",
+     "desc": "可爱小奶狗，大厅进化第1阶段"
+    },
+    {
+     "stage": 2,
+     "id": "juvenile",
+     "name": "少年犬",
+     "file": "dog-stage2.webp",
+     "fallback": "dog-stage2.png",
+     "desc": "半大少年犬，大厅进化第2阶段"
+    },
+    {
+     "stage": 3,
+     "id": "young",
+     "name": "青年犬",
+     "file": "dog-stage3.webp",
+     "fallback": "dog-stage3.png",
+     "desc": "健壮青年犬，大厅进化第3阶段"
+    },
+    {
+     "stage": 4,
+     "id": "guardian",
+     "name": "守护犬",
+     "file": "dog-idle.webp",
+     "fallback": "dog-idle.png",
+     "desc": "威猛守护犬完全体，大厅进化第4阶段"
+    }
+   ],
+   "stageNote": "大狗进化4阶段：幼犬→少年犬→青年犬→守护犬，全部四足；当前阶段存 anan.shared.dog.v1（stage字段），游戏可按阶段取图。"
   }
  },
  "outfits": [
@@ -149,21 +372,8 @@
  "currentOutfit": "anan.shared.outfit.v1",
  "currentOutfitNote": "孩子在大厅换装间选的服装 id 存 localStorage 共用键 anan.shared.outfit.v1；游戏启动时读该键，在 outfits 里按 id 取图，进游戏就是选的服装。读不到/无记录时默认 neon。",
  "plannedPoses": {
-  "anan": [
-   "run",
-   "jump",
-   "attack",
-   "hurt",
-   "victory",
-   "think"
-  ],
-  "dog": [
-   "roar",
-   "run",
-   "attack",
-   "sleep",
-   "happy"
-  ]
+  "anan": [],
+  "dog": []
  },
- "poseStatus": "idle（基础站立）与 point（指人）已有；plannedPoses 待生成。所有新动作以基础站立（双手垂放）为默认起点姿势，特殊动作只在触发时出现、播完回基础站立。"
+ "poseStatus": "v1.5：人物idle/point、8套服装、人物+大狗4方向走路循环，新增大狗进化4阶段形象（幼犬/少年犬/青年犬/守护犬）。"
 }
