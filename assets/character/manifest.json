@@ -1,0 +1,169 @@
+{
+ "name": "安安主角资产包",
+ "version": "1.2",
+ "basePath": "/anan-game-hub/assets/character/",
+ "anchorNote": "anchor 为锚点在图片中的归一化坐标（0-1），游戏里把锚点对齐到角色站立点即可，脚底不飘。所有服装统一画布 720x1440、脚底锚点一致，切换不跳。",
+ "characters": {
+  "anan": {
+   "label": "安安（主角）",
+   "poses": {
+    "idle": {
+     "file": "anan-idle.webp",
+     "fallback": "anan-idle.png",
+     "w": 720,
+     "h": 1440,
+     "anchor": {
+      "x": 0.5,
+      "y": 0.986
+     },
+     "desc": "基础站立双手垂放（蓝紫战术默认套装）——所有动作以此为默认起点"
+    },
+    "point": {
+     "file": "anan-point.webp",
+     "fallback": "anan-point.png",
+     "w": 598,
+     "h": 1409,
+     "anchor": {
+      "x": 0.5,
+      "y": 0.985
+     },
+     "desc": "指人特殊动作（原大厅主页图）"
+    }
+   }
+  },
+  "dog": {
+   "label": "守护大狗（宠物）",
+   "poses": {
+    "idle": {
+     "file": "dog-idle.webp",
+     "fallback": "dog-idle.png",
+     "w": 859,
+     "h": 1016,
+     "anchor": {
+      "x": 0.46,
+      "y": 0.97
+     },
+     "desc": "站立威严（大厅主页同款）"
+    }
+   }
+  }
+ },
+ "outfits": [
+  {
+   "id": "neon",
+   "name": "蓝紫战术",
+   "file": "outfits/outfit-neon.webp",
+   "fallback": "outfits/outfit-neon.png",
+   "w": 720,
+   "h": 1440,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.986
+   }
+  },
+  {
+   "id": "flame",
+   "name": "红黑火焰",
+   "file": "outfits/outfit-flame.webp",
+   "fallback": "outfits/outfit-flame.png",
+   "w": 720,
+   "h": 1440,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.986
+   }
+  },
+  {
+   "id": "champion",
+   "name": "白金冠军",
+   "file": "outfits/outfit-champion.webp",
+   "fallback": "outfits/outfit-champion.png",
+   "w": 720,
+   "h": 1440,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.986
+   }
+  },
+  {
+   "id": "tactical",
+   "name": "墨绿特种",
+   "file": "outfits/outfit-tactical.webp",
+   "fallback": "outfits/outfit-tactical.png",
+   "w": 720,
+   "h": 1440,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.986
+   }
+  },
+  {
+   "id": "wuxia",
+   "name": "青云侠客",
+   "file": "outfits/outfit-wuxia.webp",
+   "fallback": "outfits/outfit-wuxia.png",
+   "w": 720,
+   "h": 1440,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.986
+   }
+  },
+  {
+   "id": "jinyi",
+   "name": "锦衣少年",
+   "file": "outfits/outfit-jinyi.webp",
+   "fallback": "outfits/outfit-jinyi.png",
+   "w": 720,
+   "h": 1440,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.986
+   }
+  },
+  {
+   "id": "mecha",
+   "name": "星际机甲",
+   "file": "outfits/outfit-mecha.webp",
+   "fallback": "outfits/outfit-mecha.png",
+   "w": 720,
+   "h": 1440,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.986
+   }
+  },
+  {
+   "id": "cyber",
+   "name": "赛博特工",
+   "file": "outfits/outfit-cyber.webp",
+   "fallback": "outfits/outfit-cyber.png",
+   "w": 720,
+   "h": 1440,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.986
+   }
+  }
+ ],
+ "currentOutfit": "anan.shared.outfit.v1",
+ "currentOutfitNote": "孩子在大厅换装间选的服装 id 存 localStorage 共用键 anan.shared.outfit.v1；游戏启动时读该键，在 outfits 里按 id 取图，进游戏就是选的服装。读不到/无记录时默认 neon。",
+ "plannedPoses": {
+  "anan": [
+   "run",
+   "jump",
+   "attack",
+   "hurt",
+   "victory",
+   "think"
+  ],
+  "dog": [
+   "roar",
+   "run",
+   "attack",
+   "sleep",
+   "happy"
+  ]
+ },
+ "poseStatus": "idle（基础站立）与 point（指人）已有；plannedPoses 待生成。所有新动作以基础站立（双手垂放）为默认起点姿势，特殊动作只在触发时出现、播完回基础站立。"
+}
