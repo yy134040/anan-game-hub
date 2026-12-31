@@ -839,6 +839,88 @@ input[type=password]:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 16
  .adjustRow .btn{flex:1}
  .card p{white-space:normal}
 }
+
+/* ---------- V1.7 学科雷达大图版：无标题、图左数右 ---------- */
+#homeRadar{padding:10px 16px 10px 8px}
+#homeRadar .radarWrap{display:flex;align-items:center;gap:8px;margin-top:0;flex-wrap:nowrap}
+.radarSvg{flex:none;width:212px;height:auto;display:block}
+.radarSide{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+.radarRow{display:flex;align-items:center;gap:9px;background:rgba(13,24,66,.55);
+ border:1px solid rgba(96,165,250,.28);border-radius:13px;padding:10px 13px;line-height:1.25}
+.radarRow .rdot{flex:none;width:11px;height:11px;border-radius:50%}
+.radarRow .rname{font-size:16px;font-weight:900;color:#c7dcf5;white-space:nowrap}
+.radarRow b{margin-left:auto;font-size:23px;font-weight:900;color:#fff;white-space:nowrap}
+.radarRow .rcount{flex:none;font-size:12.5px;font-weight:800;color:#7d90ab;white-space:nowrap;min-width:42px;text-align:right}
+@media (max-width:560px){
+ #homeRadar{padding:8px 10px 10px}
+ #homeRadar .radarWrap{flex-direction:column;gap:4px}
+ .radarSvg{width:172px}
+ .radarSide{flex-direction:row;gap:6px;width:100%}
+ .radarRow{flex:1;min-width:0;flex-direction:column;gap:1px;padding:7px 2px;border-radius:11px;text-align:center}
+ .radarRow .rdot{display:none}
+ .radarRow .rname{font-size:13px}
+ .radarRow b{margin-left:0;font-size:19px}
+ .radarRow .rcount{font-size:11px;min-width:0}
+}
+
+/* ---------- V1.7 布局：小花花进钱包栏 / 去页脚 / 游戏空位放大 ---------- */
+#walletBar{grid-template-columns:auto auto 1fr}
+#flowerBadge{align-self:center;justify-self:start}
+#cards{gap:14px;padding-bottom:2px}
+.card.soon{flex:1 0 auto;min-height:108px;height:auto;padding:16px 18px;border-radius:21px}
+.card.soon .plus{width:56px;height:56px;border-radius:15px;font-size:34px}
+.card.soon h2{font-size:22px}
+.card.soon p{font-size:13.5px;margin-top:5px}
+@media (max-width:560px){
+ #walletBar{column-gap:6px}
+ #flowerBadge{font-size:11.5px;padding:5px 8px;gap:4px}
+ #flowerBadge svg{width:13px;height:13px}
+ #cards{gap:11px}
+ .card.soon{min-height:96px;padding:13px 14px}
+ .card.soon .plus{width:48px;height:48px;font-size:29px}
+ .card.soon h2{font-size:19px}
+ .card.soon p{font-size:12.5px}
+}
+
+/* ---------- V1.7.1 手机版游戏区可见性修复 ----------
+   根因：右栏固定内容（标题+状态三行+钱包+雷达上下排+两排按钮）总高超过
+   手机屏高，#cards 作为唯一 flex:1 被压到几十像素甚至 5px，游戏卡看不到。
+   修法：手机端压缩固定区高度（状态改横排、雷达改图左数右、按钮收紧），
+   并让右栏整体可纵向滚动兜底，游戏区不再被压扁。 */
+@media (max-width:560px){
+ #heroSide{width:37%}
+ #right{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+ #titleBox{margin-top:26px}
+ #titleBox h1{font-size:24px}
+ #titleBox .sub{font-size:11.5px;margin-top:3px}
+ /* 状态：三项横排小格，不再竖排三行 */
+ #statusBar{flex-direction:row;gap:5px;margin:9px 0 8px}
+ .statusItem{flex-direction:column;align-items:flex-start;gap:2px;padding:6px 7px;border-radius:11px}
+ .statusItem .lab{font-size:10.5px;letter-spacing:0}
+ .statusItem .st{margin-left:0;font-size:10px}
+ .statusItem .dot{width:7px;height:7px}
+ #walletBar{margin-bottom:8px;padding:7px 10px;row-gap:5px}
+ /* 雷达：图左数右横排，图仍有 140px（旧小图 62px 的两倍多） */
+ #homeRadar{padding:6px 9px 6px 4px;margin-bottom:8px}
+ #homeRadar .radarWrap{flex-direction:row;gap:5px}
+ .radarSvg{width:140px}
+ .radarSide{flex-direction:column;gap:5px;width:auto}
+ .radarRow{flex:none;flex-direction:row;gap:5px;padding:6px 7px;border-radius:10px;text-align:left}
+ .radarRow .rdot{display:block;width:8px;height:8px}
+ .radarRow .rname{font-size:12.5px}
+ .radarRow b{margin-left:auto;font-size:16px}
+ .radarRow .rcount{display:none}
+ #actionRow{margin-bottom:7px}
+ .actBtn{padding:8px 2px 7px}
+ #actionRow2{gap:6px;margin-bottom:9px}
+ .actBtn.small{padding:8px 3px 7px}
+ /* 游戏区：不再被 flex 压扁，高度随内容，靠右栏整体滚动到达 */
+ #cards{flex:none;overflow:visible;min-height:0}
+ .card.soon{flex:none;min-height:92px}
+ .card.soon h2{font-size:16.5px;white-space:nowrap}
+ .card.soon .plus{width:44px;height:44px}
+}
 </style>
 
 </head>
@@ -894,6 +976,7 @@ input[type=password]:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 16
 
     <div id="walletBar">
       <span class="walletLeft"><span class="coinIcon">安</span><span id="walletBal">0 <small>安安币</small></span></span>
+      <div id="flowerBadge" title="小花花"></div>
       <div id="levelLine"><span id="levelBadge">Lv.1 新手</span><span id="expText">经验 0</span></div>
       <div id="expTrack"><div id="expFill"></div></div>
     </div>
@@ -914,11 +997,6 @@ input[type=password]:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 16
 
     <main id="cards"></main>
 
-    <footer id="foot">
-      <div id="flowerBadge"></div>
-      <button id="updateBtn" type="button">检查更新</button>
-      <div id="ver">大厅 V1.6</div>
-    </footer>
   </section>
 </div>
 
@@ -1216,10 +1294,10 @@ input[type=password]:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 16
 
 <script>
 "use strict";
-/* ===== 安安游戏大厅（正式版 V1.6）=====
+/* ===== 安安游戏大厅（正式版 V1.7.1）=====
    正式版发布路径 /anan-game-hub/；游戏注册表加一行即可挂新游戏。 */
 const PREVIEW = false;              // 正式版：点游戏真跳转
-const HUB_VERSION = "1.6";
+const HUB_VERSION = "1.7.1";
 const ROSTER_KEY = "anan.shared.roster.v1";
 const PARENT_KEY = "anan.shared.parent.v1";
 const GAMES = [
@@ -1465,7 +1543,6 @@ async function checkUpdate(){
     toast("没检查成，可能是没联网；没网也能继续玩");
   }
 }
-$("updateBtn").addEventListener("click", checkUpdate);
 $("updateBtn2").addEventListener("click", checkUpdate);
 
 refreshRosterUI();
@@ -1535,7 +1612,7 @@ function orbitTick(ts){
 }
 function renderFlowers(){
   buildFlowers();
-  $("flowerBadge").innerHTML = flowerSVG("#ec4899") + `<span>小花花 ${flowerCount}/50</span>`;
+  $("flowerBadge").innerHTML = flowerSVG("#ec4899") + `<span>${flowerCount}/50</span>`;
   const r = $("flowerRange"); if (r) r.value = flowerCount;
   const num = $("flowerNum"); if (num) num.innerHTML = flowerCount + " <small>/ 50 朵</small>";
 }
@@ -1830,35 +1907,60 @@ function renderRadar(box, compact){
     const b = quiz.bySubject[s] || { a: 0, c: 0 };
     return b.a ? b.c / b.a : 0;
   });
-  const cx = 95, cy = 88, R = 62;
+  const total = [0, 1, 2].reduce((n, s) => n + ((quiz.bySubject[s] || {}).a || 0), 0);
+  const COLORS = ["#38bdf8", "#c084fc", "#34f5a5"];
+  const cx = 110, cy = 102, R = 74;
   const pt = (i, r) => {
     const ang = -Math.PI / 2 + i * Math.PI * 2 / 3;
-    return (cx + Math.cos(ang) * R * r).toFixed(1) + "," + (cy + Math.sin(ang) * R * r).toFixed(1);
+    return [cx + Math.cos(ang) * R * r, cy + Math.sin(ang) * R * r];
   };
-  const ring = r => [0, 1, 2].map(i => pt(i, r)).join(" ");
-  const data = acc.map((v, i) => pt(i, Math.max(v, 0.04))).join(" ");
+  const ring = r => [0, 1, 2].map(i => pt(i, r).map(v => v.toFixed(1)).join(",")).join(" ");
+  const dataPts = acc.map((v, i) => pt(i, Math.max(v, 0.05)));
+  const data = dataPts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ");
+  const axes = [0, 1, 2].map(i => {
+    const p = pt(i, 1);
+    return `<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="rgba(125,180,230,.28)" stroke-width="1.2"/>`;
+  }).join("");
+  const dots = dataPts.map((p, i) =>
+    `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5.5" fill="${COLORS[i]}" stroke="#eaf6ff" stroke-width="2" filter="url(#radarGlow)"/>`).join("");
   const labels = ["语文", "数学", "英语"].map((n, i) => {
     const ang = -Math.PI / 2 + i * Math.PI * 2 / 3;
-    const x = cx + Math.cos(ang) * (R + 17), y = cy + Math.sin(ang) * (R + 15) + 5;
-    return `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="middle"
-      font-size="${compact ? 21 : 14}" font-weight="900" fill="#c7dcf5">${n}</text>`;
+    const x = cx + Math.cos(ang) * (R + 24), y = cy + Math.sin(ang) * (R + 22);
+    const b = quiz.bySubject[i] || { a: 0, c: 0 };
+    const pct = b.a ? Math.round(b.c / b.a * 100) + "%" : "—";
+    return `<text x="${x.toFixed(0)}" y="${(y - 2).toFixed(0)}" text-anchor="middle" font-size="16" font-weight="900" fill="${COLORS[i]}">${n}</text>` +
+      `<text x="${x.toFixed(0)}" y="${(y + 15).toFixed(0)}" text-anchor="middle" font-size="13.5" font-weight="900" fill="#eaf4ff">${pct}</text>`;
   }).join("");
-  const cells = [0, 1, 2].map(s => {
+  const rows = [0, 1, 2].map(s => {
     const b = quiz.bySubject[s] || { a: 0, c: 0 };
-    return `<div class="radarCell"><span class="rs">${SUBJ_NAMES[s]}</span>` +
+    return `<div class="radarRow"><span class="rdot" style="background:${COLORS[s]};box-shadow:0 0 9px ${COLORS[s]}"></span>` +
+      `<span class="rname">${SUBJ_NAMES[s]}</span>` +
       `<b>${b.a ? Math.round(b.c / b.a * 100) + "%" : "—"}</b>` +
-      `<span class="rn">${b.a} 题</span></div>`;
+      `<span class="rcount">${b.a} 题</span></div>`;
   }).join("");
   box.innerHTML = `<div class="radarWrap">
-    <svg width="62" height="58" viewBox="0 -16 190 192" aria-hidden="true">
-      <polygon points="${ring(1)}" fill="rgba(30,52,110,.35)" stroke="rgba(125,180,230,.45)"/>
-      <polygon points="${ring(0.66)}" fill="none" stroke="rgba(125,180,230,.3)"/>
-      <polygon points="${ring(0.33)}" fill="none" stroke="rgba(125,180,230,.3)"/>
-      <polygon points="${data}" fill="rgba(52,245,165,.34)" stroke="#34f5a5" stroke-width="3"/>
-      ${labels}
+    <svg class="radarSvg" viewBox="-8 -16 236 226" role="img" aria-label="三科正确率">
+      <defs>
+        <linearGradient id="radarFill" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="rgba(56,189,248,.55)"/>
+          <stop offset=".55" stop-color="rgba(129,140,248,.48)"/>
+          <stop offset="1" stop-color="rgba(192,132,252,.55)"/>
+        </linearGradient>
+        <filter id="radarGlow" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="3.2" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <polygon points="${ring(1)}" fill="rgba(30,52,110,.32)" stroke="rgba(125,180,230,.55)" stroke-width="1.6"/>
+      <polygon points="${ring(0.75)}" fill="none" stroke="rgba(125,180,230,.32)"/>
+      <polygon points="${ring(0.5)}" fill="none" stroke="rgba(125,180,230,.32)"/>
+      <polygon points="${ring(0.25)}" fill="none" stroke="rgba(125,180,230,.32)"/>
+      ${axes}
+      <polygon points="${data}" fill="url(#radarFill)" stroke="#7dd3fc" stroke-width="2.6" stroke-linejoin="round"/>
+      ${total ? dots : ""}${labels}
+      ${total ? "" : `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="900" fill="#9db9dd">答题后点亮</text>`}
     </svg>
-    <div class="radarSide"><div class="radarTitle">学科雷达</div>
-      <div class="radarCells">${cells}</div></div>
+    <div class="radarSide">${rows}</div>
   </div>`;
 }
 
