@@ -1,7 +1,7 @@
-/* 安安游戏大厅离线缓存 V1.7.1
+/* 安安游戏大厅离线缓存 V1.7.2
    作用域：大厅自身路径 /anan-game-hub/（注册时默认），不控制其他游戏页面。
    激活时只清自己 anan-hub- 前缀的旧缓存，绝不删同域名其他游戏的缓存。 */
-const CACHE = "anan-hub-v1.7.1";
+const CACHE = "anan-hub-v1.7.2";
 const CORE = [
   "./",
   "index.html",

@@ -921,6 +921,27 @@ input[type=password]:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 16
  .card.soon h2{font-size:16.5px;white-space:nowrap}
  .card.soon .plus{width:44px;height:44px}
 }
+
+/* ---------- V1.7.2 iPad 雷达栏收紧 + 游戏卡两列 ----------
+   用户反馈：iPad 雷达栏太大（225px），游戏区只剩 160px、首屏只见一张卡。
+   修法（仅 >560px，手机版保持 V1.7.1）：雷达图 212→152px、整栏收到约 160px；
+   游戏卡改两列网格，4 张卡 2×2 一屏全见、每张 ≥104px，右栏一屏不滚动。 */
+@media (min-width:561px) and (min-height:561px){
+ #homeRadar{padding:7px 14px 7px 6px;margin-bottom:10px}
+ #homeRadar .radarWrap{gap:6px}
+ .radarSvg{width:152px}
+ .radarSide{gap:7px}
+ .radarRow{gap:8px;padding:7px 12px;border-radius:12px}
+ .radarRow .rname{font-size:15px}
+ .radarRow b{font-size:21px}
+ .radarRow .rcount{font-size:12px}
+ #cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;
+  align-content:start;padding:3px 2px 2px}
+ #cards .card{width:auto}
+ .card.soon{flex:none;min-height:104px;height:104px;padding:14px 16px}
+ .card.soon .plus{width:50px;height:50px;font-size:31px}
+ .card.soon h2{font-size:20px}
+}
 </style>
 
 </head>
@@ -1294,10 +1315,10 @@ input[type=password]:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 16
 
 <script>
 "use strict";
-/* ===== 安安游戏大厅（正式版 V1.7.1）=====
+/* ===== 安安游戏大厅（正式版 V1.7.2）=====
    正式版发布路径 /anan-game-hub/；游戏注册表加一行即可挂新游戏。 */
 const PREVIEW = false;              // 正式版：点游戏真跳转
-const HUB_VERSION = "1.7.1";
+const HUB_VERSION = "1.7.2";
 const ROSTER_KEY = "anan.shared.roster.v1";
 const PARENT_KEY = "anan.shared.parent.v1";
 const GAMES = [
