@@ -594,7 +594,9 @@ input[type=password]:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 16
 #scratchPrizeLab{font-size:15px;font-weight:900;letter-spacing:4px;color:#fcd34d}
 #scratchPrize{font-size:56px;font-weight:900;color:#fff;text-shadow:0 0 26px rgba(251,191,36,.95)}
 #scratchPrize small{font-size:20px;color:#fde68a}
-#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:none}
+/* V1.9.4 刮刮乐打开时暂停大厅背景动画，GPU 留给涂层跟手 */
+body.scratchOpen #app *{animation-play-state:paused!important}
 #achGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}
 .achCard{border-radius:17px;padding:16px 10px 13px;text-align:center;
  background:rgba(13,24,66,.55);border:1.5px solid rgba(125,180,230,.3);opacity:.62}
@@ -1444,7 +1446,7 @@ input[type=password]:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 16
 /* ===== 安安游戏大厅（正式版 V1.8）=====
    正式版发布路径 /anan-game-hub/；游戏注册表加一行即可挂新游戏。 */
 const PREVIEW = false;              // 正式版：点游戏真跳转
-const HUB_VERSION = "1.9.3";
+const HUB_VERSION = "1.9.4";
 const ROSTER_KEY = "anan.shared.roster.v1";
 const PARENT_KEY = "anan.shared.parent.v1";
 const GAMES = [
@@ -1630,7 +1632,7 @@ function parentCfg(){ try { return JSON.parse(store.get(PARENT_KEY) || "null"); 
 let gateMode = "parent"; // parent=进家长设置，dad=切换到爸爸玩家，reset=改数字密码
 let gatePin = "", gateFirst = "", gateStage = "enter", gateLegacy = false;
 /* 大厅内数字小键盘：0-9 + 清空 + 删除，不弹系统全键盘 */
-function mountPinPad(padEl, dotsEl, getPin, setPin){
+function mountPinPad(padEl, dotsEl, getPin, setPin, onDigit){
   padEl.innerHTML = ["1","2","3","4","5","6","7","8","9","清空","0","⌫"]
     .map(k => `<button type="button" data-pin="${k}" class="${/\d/.test(k) ? "" : "fn"}">${k}</button>`).join("");
   const draw = () => {
@@ -1642,14 +1644,47 @@ function mountPinPad(padEl, dotsEl, getPin, setPin){
     const k = b.dataset.pin;
     if (k === "清空") setPin("");
     else if (k === "⌫") setPin(getPin().slice(0, -1));
-    else if (getPin().length < 12) setPin(getPin() + k);
+    else if (getPin().length < 12) { setPin(getPin() + k); draw(); if (onDigit) onDigit(); return; }
     draw();
   }));
   return draw;
 }
-const drawGateDots = mountPinPad($("gatePad"), $("gateDots"), () => gatePin, v => gatePin = v);
-let ptPin = "";
-const drawPtDots = mountPinPad($("ptPad"), $("ptDots"), () => ptPin, v => ptPin = v);
+/* V1.9.4 密码自动进入：每输一位即校验，输对立即进，不用再点确认。
+   输错不提前暴露：输到密码长度（cfg.len，设密码/验证成功时记录）或 12 位仍不对才提示清空；
+   旧配置没有 len 时只在 12 位提示，确认按钮保留作手动兜底。 */
+let gateCheckSeq = 0;
+async function gateAutoCheck(){
+  if (gateLegacy) return;
+  if (gateStage === "set2") {
+    if (gatePin.length === gateFirst.length && gatePin.length >= 4) $("gateBtn").click();
+    return;
+  }
+  if (gateStage !== "enter" || gatePin.length < 4) return;
+  const cfg = parentCfg(); if (!cfg) return;
+  const pin = gatePin, seq = ++gateCheckSeq;
+  const ok = await hashPw(pin, cfg.salt) === cfg.hash;
+  if (seq !== gateCheckSeq || gatePin !== pin || gateStage !== "enter") return;
+  if (ok) { $("gateBtn").click(); return; }
+  if ((cfg.len && pin.length >= cfg.len) || pin.length >= 12) {
+    gatePin = ""; drawGateDots();
+    gateError("密码不对，请重新输入");
+  }
+}
+const drawGateDots = mountPinPad($("gatePad"), $("gateDots"), () => gatePin, v => gatePin = v, gateAutoCheck);
+let ptPin = "", ptCheckSeq = 0;
+async function ptAutoCheck(){
+  if (ptPin.length < 4) return;
+  const cfg = parentCfg(); if (!cfg) return;
+  const pin = ptPin, seq = ++ptCheckSeq;
+  const ok = await hashPw(pin, cfg.salt) === cfg.hash;
+  if (seq !== ptCheckSeq || ptPin !== pin) return;
+  if (ok) { $("playtimeExtend").click(); return; }
+  if ((cfg.len && pin.length >= cfg.len) || pin.length >= 12) {
+    ptPin = ""; drawPtDots();
+    toast("家长密码不对，请重新输入");
+  }
+}
+const drawPtDots = mountPinPad($("ptPad"), $("ptDots"), () => ptPin, v => ptPin = v, ptAutoCheck);
 function legacyPossible(){ const c = parentCfg(); return !!c && !c.numeric; }
 function openSheet(demo, mode){
   gateMode = mode || "parent";
@@ -1668,12 +1703,12 @@ function openSheet(demo, mode){
     $("gateBtn").textContent = "下一步";
   } else if (gateMode === "dad") {
     $("gateTip").textContent = has
-      ? "切换到爸爸玩家，请输入家长数字密码。"
+      ? "切换到爸爸玩家，请输入家长数字密码，输对自动进入。"
       : "还没设家长密码，先设置一个数字密码（至少 4 位，只存本机），之后切换到爸爸都要输这个密码。";
     $("gateBtn").textContent = has ? "验证并切换到爸爸" : "下一步";
   } else {
     $("gateTip").textContent = has
-      ? "输入家长数字密码进入。"
+      ? "输入家长数字密码，输对自动进入。"
       : "第一次进入，请设置数字密码（至少 4 位，只存本机）。";
     $("gateBtn").textContent = has ? "进入" : "下一步";
   }
@@ -1716,7 +1751,7 @@ $("gateBtn").addEventListener("click", async () => {
         gateError("两次输入不一致，请重新输入"); return;
       }
       const salt = randSalt();
-      store.set(PARENT_KEY, JSON.stringify({ salt, hash: await hashPw(gatePin, salt), numeric: true }));
+      store.set(PARENT_KEY, JSON.stringify({ salt, hash: await hashPw(gatePin, salt), numeric: true, len: gatePin.length }));
       gatePin = ""; gateFirst = "";
       toast(gateMode === "reset" ? "数字密码已修改" : "家长数字密码已设置");
       if (gateMode === "reset") {
@@ -1730,9 +1765,11 @@ $("gateBtn").addEventListener("click", async () => {
         gatePin = ""; drawGateDots();
         gateError("密码不对，请重新输入"); return;
       }
-      /* 旧密码本身就是纯数字：静默标记为数字密码，以后不再显示键盘入口 */
-      if (!cfg.numeric && /^\d+$/.test(pw)) {
-        cfg.numeric = true; store.set(PARENT_KEY, JSON.stringify(cfg));
+      /* 旧密码本身就是纯数字：静默标记为数字密码，以后不再显示键盘入口；
+         记录长度供自动校验判断输错时机（不存密码本身） */
+      if (/^\d+$/.test(pw) && (!cfg.numeric || !cfg.len)) {
+        cfg.numeric = true; cfg.len = pw.length;
+        store.set(PARENT_KEY, JSON.stringify(cfg));
       } else if (!cfg.numeric) {
         setTimeout(() => toast("旧密码含字母，可在家长设置「常用」里改数字密码"), 600);
       }
@@ -1754,6 +1791,13 @@ $("gateBtn").addEventListener("click", async () => {
 });
 $("pwLegacy").addEventListener("keydown", e => {
   if (e.key === "Enter") $("gateBtn").click();
+});
+/* 旧键盘密码同样逐字校验，输对自动进入 */
+$("pwLegacy").addEventListener("input", async () => {
+  const cfg = parentCfg(); if (!cfg || gateStage !== "enter") return;
+  const pw = $("pwLegacy").value;
+  if (pw && await hashPw(pw, cfg.salt) === cfg.hash && $("pwLegacy").value === pw)
+    $("gateBtn").click();
 });
 
 /* ---------- 检查更新（正式版：联网比对线上版本） ---------- */
@@ -2636,10 +2680,11 @@ function buyScratch(face){
 function initScratchCanvas(){
   const cv = $("scratchCanvas"), box = $("scratchCardBox");
   cv.style.pointerEvents = "auto";
-  const w = box.clientWidth, h = box.clientHeight;
+  /* 涂层画布按 0.85 倍分辨率渲染再 CSS 拉满，刮擦重绘更轻，肉眼无差 */
+  const w = Math.round(box.clientWidth * 0.85), h = Math.round(box.clientHeight * 0.85);
   if (!w || !h) return;
   cv.width = w; cv.height = h;
-  const ctx = cv.getContext("2d");
+  const ctx = cv.getContext("2d", { alpha: true, desynchronized: true });
   const grad = ctx.createLinearGradient(0, 0, w, h);
   grad.addColorStop(0, "#94a3b8"); grad.addColorStop(0.5, "#cbd5e1"); grad.addColorStop(1, "#64748b");
   ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
@@ -2648,30 +2693,63 @@ function initScratchCanvas(){
   ctx.textAlign = "center";
   ctx.fillText("刮 开 看 奖 金", w / 2, h / 2 + 9);
   ctx.globalCompositeOperation = "destination-out";
-  let down = false, moves = 0;
-  const pos = e => {
-    const r = cv.getBoundingClientRect();
-    const t = e.touches ? e.touches[0] : e;
-    return { x: (t.clientX - r.left) * w / r.width, y: (t.clientY - r.top) * h / r.height };
+  /* V1.9.4 丝滑优化：指针点先入队，rAF 每帧合并画一条圆头粗线（半径34），
+     用 getCoalescedEvents 补齐帧间轨迹防断点；rect 按下时缓存不逐帧量；
+     揭开判定降频到 220ms 一次（抬手再补判一次），奖金逻辑不变。 */
+  ctx.lineWidth = 68; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  let down = false, rect = null, last = null, queue = [], rafId = 0, lastCheck = 0, approxArea = 0;
+  const pos = e => ({ x: (e.clientX - rect.left) * w / rect.width,
+                      y: (e.clientY - rect.top) * h / rect.height });
+  const flush = () => {
+    rafId = 0;
+    if (!queue.length || !scratchTicket || scratchTicket.revealed) { queue = []; return; }
+    ctx.beginPath();
+    ctx.moveTo(last.x, last.y);
+    for (const p of queue) {
+      ctx.lineTo(p.x, p.y);
+      approxArea += Math.hypot(p.x - last.x, p.y - last.y) * 68;
+      last = p;
+    }
+    ctx.stroke();
+    queue = [];
+    /* 先用轨迹面积估算，估算刮开不足 45% 时不做全画布像素读取 */
+    const now = performance.now();
+    if (approxArea > w * h * 0.45 && now - lastCheck > 220) {
+      lastCheck = now; checkScratched(ctx, w, h);
+    }
   };
-  const scratchAt = e => {
-    if (!down || !scratchTicket || scratchTicket.revealed) return;
-    const p = pos(e);
-    ctx.beginPath(); ctx.arc(p.x, p.y, 30, 0, 6.29); ctx.fill();
-    if (++moves % 14 === 0) checkScratched(ctx, w, h);
+  const queuePoint = e => {
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
+    if (evs && evs.length) for (const ev of evs) queue.push(pos(ev));
+    else queue.push(pos(e));
+    if (!rafId) rafId = requestAnimationFrame(flush);
+  };
+  cv.onpointerdown = e => {
+    if (!scratchTicket || scratchTicket.revealed) return;
+    down = true; rect = cv.getBoundingClientRect();
+    try { cv.setPointerCapture(e.pointerId); } catch(err){}
+    last = pos(e); queue = [last];
+    if (!rafId) rafId = requestAnimationFrame(flush);
     e.preventDefault();
   };
-  cv.onpointerdown = e => { down = true;
-    try { cv.setPointerCapture(e.pointerId); } catch(err){}
-    scratchAt(e); };
-  cv.onpointermove = scratchAt;
-  cv.onpointerup = cv.onpointercancel = cv.onpointerleave = () => { down = false; };
+  cv.onpointermove = e => {
+    if (!down || !scratchTicket || scratchTicket.revealed) return;
+    queuePoint(e);
+    e.preventDefault();
+  };
+  cv.onpointerup = cv.onpointercancel = () => {
+    if (!down) return;
+    down = false;
+    if (rafId) { cancelAnimationFrame(rafId); flush(); }
+    if (approxArea > w * h * 0.45) checkScratched(ctx, w, h);
+  };
+  cv.onpointerleave = () => { down = false; };
 }
 function checkScratched(ctx, w, h){
   try {
     const data = ctx.getImageData(0, 0, w, h).data;
     let clear = 0, total = 0;
-    for (let i = 3; i < data.length; i += 64) { total++; if (data[i] === 0) clear++; }
+    for (let i = 3; i < data.length; i += 128) { total++; if (data[i] === 0) clear++; }
     if (total && clear / total > 0.5) revealScratch();
   } catch(e){}
 }
@@ -2693,10 +2771,12 @@ function revealScratch(){
 }
 $("scratchReveal").addEventListener("click", revealScratch);
 $("scratchBtn").addEventListener("click", () => {
-  renderScratch(); $("scratchPanel").classList.add("show"); });
+  renderScratch(); $("scratchPanel").classList.add("show");
+  document.body.classList.add("scratchOpen"); });
 function closeScratch(){
   if (scratchTicket && !scratchTicket.revealed) { toast("先刮开这张再走"); return; }
   $("scratchPanel").classList.remove("show");
+  document.body.classList.remove("scratchOpen");
   $("scratchStage").classList.remove("show");
 }
 $("scratchClose").addEventListener("click", closeScratch);
@@ -3111,6 +3191,7 @@ $("playtimeExtend").addEventListener("click", async () => {
     toast("家长密码不对"); return;
   }
   $("playtimeOverlay").classList.remove("show");
+  ptPin = ""; drawPtDots();
   playSnoozeUntil = Date.now() + 15 * 60000;
   playStart = Date.now(); playReminded = false;
   toast("已延时 15 分钟");
@@ -3120,6 +3201,12 @@ $("ptLegacyBtn").addEventListener("click", () => {
   $("ptPad").classList.add("hidden"); $("ptDots").classList.add("hidden");
   $("ptLegacyBtn").classList.add("hidden");
   $("playtimePw").classList.remove("hidden"); $("playtimePw").focus();
+});
+$("playtimePw").addEventListener("input", async () => {
+  const cfg = parentCfg(); if (!cfg) return;
+  const pw = $("playtimePw").value;
+  if (pw && await hashPw(pw, cfg.salt) === cfg.hash && $("playtimePw").value === pw)
+    $("playtimeExtend").click();
 });
 
 /* ---------- 家长设置 V1.5 区块 ---------- */
