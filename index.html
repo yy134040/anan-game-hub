@@ -13,19 +13,44 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+/* V1.9.3 主屏幕全屏校正：iPad standalone 下 env(safe-area-inset-top) 可能为 0，
+   用屏幕高度与窗口高度的差实测状态栏带高度，顶部避让取 36px 与实测值的大者。 */
+(function(){
+  try{
+    var standalone = window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    if(!standalone) return;
+    var apply = function(){
+      var landscape = window.innerWidth > window.innerHeight;
+      var screenH = landscape ? Math.max(screen.width, screen.height)
+                              : Math.min(screen.width, screen.height);
+      var gap = Math.round(screenH - window.innerHeight);
+      var sat = Math.max(36, gap > 0 && gap < 120 ? gap + 8 : 0);
+      document.documentElement.style.setProperty("--sat", sat + "px");
+    };
+    apply();
+    window.addEventListener("resize", apply);
+    window.addEventListener("orientationchange", function(){ setTimeout(apply, 300); });
+  }catch(e){}
+})();
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* V1.8 安全区：主屏幕全屏时 black-translucent 让内容铺到状态栏下，
    iPad 上 env(safe-area-inset-top) 可能为 0 导致状态栏遮挡、底部留黑边。
    --sat/--sab 统一管理：普通浏览器取 env 原值（0），standalone 至少留 24px 状态栏高。 */
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
-@media (display-mode:standalone){:root{--sat:max(env(safe-area-inset-top,0px),24px)}}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#e8f2ff;
+/* V1.9.3：iPad主屏幕实测状态栏带约24-32px且env可能为0，standalone顶部避让至少36px；
+   html/body/#app全深色底+100lvh铺满，堵底部白边（旧版html无背景色，高度差露出白色）。 */
+@media (display-mode:standalone){:root{--sat:max(env(safe-area-inset-top,0px),36px)}}
+html{background:#050816}
+html,body{height:100%;height:100lvh;overflow:hidden;overscroll-behavior:none;background-color:#050816}
+body{position:fixed;inset:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#e8f2ff;
  background:linear-gradient(135deg,#050816 0%,#070b2b 48%,#03040f 100%)}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 #fx{position:fixed;inset:0;z-index:30;pointer-events:none}
-#app{position:fixed;inset:0;display:flex;overflow:hidden;
+#app{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;display:flex;overflow:hidden;background-color:#050816;
  background:
   radial-gradient(900px 620px at 78% -10%,rgba(124,58,237,.34),transparent 62%),
   radial-gradient(760px 560px at 108% 88%,rgba(8,145,178,.30),transparent 60%),
@@ -1250,7 +1275,7 @@ input[type=password]:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 16
     </div>
     <div class="sec" data-group="settings">
       <h3>游戏更新</h3>
-      <p id="updateState">大厅版本 V1.6。联网检查更新，名单和存档不丢。</p>
+      <p id="updateState">联网检查更新，名单和存档不丢。</p>
       <div class="row"><button class="btn ghost" id="updateBtn2" type="button">检查更新</button></div>
     </div>
   </div>
@@ -1419,7 +1444,7 @@ input[type=password]:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 16
 /* ===== 安安游戏大厅（正式版 V1.8）=====
    正式版发布路径 /anan-game-hub/；游戏注册表加一行即可挂新游戏。 */
 const PREVIEW = false;              // 正式版：点游戏真跳转
-const HUB_VERSION = "1.9.2";
+const HUB_VERSION = "1.9.3";
 const ROSTER_KEY = "anan.shared.roster.v1";
 const PARENT_KEY = "anan.shared.parent.v1";
 const GAMES = [
@@ -1758,6 +1783,7 @@ async function checkUpdate(){
     toast("没检查成，可能是没联网；没网也能继续玩");
   }
 }
+$("updateState").textContent = "大厅版本 V" + HUB_VERSION + "。联网检查更新，名单和存档不丢。";
 $("updateBtn2").addEventListener("click", checkUpdate);
 
 refreshRosterUI();
