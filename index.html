@@ -1154,6 +1154,71 @@ body.scratchOpen #app *{animation-play-state:paused!important}
  #cards .card.soon h2{white-space:normal;line-height:1.3}
  #cards .card.soon p{white-space:normal}
 }
+
+/* ---------- V1.9.9 顶部三框统一 / 今日赚币 / 错题角标 / 卡片进度 / 大狗进化条 ---------- */
+#walletBar{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.walletRow{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
+.statPill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;flex:none;
+ border-radius:999px;font-size:13.5px;font-weight:900;letter-spacing:.5px;line-height:1;white-space:nowrap}
+.statPill .coinIcon{width:21px;height:21px;font-size:12px;border-width:1.5px}
+#coinPill{background:rgba(80,52,4,.55);border:1.5px solid rgba(251,191,36,.65);color:#fde68a;
+ box-shadow:0 0 16px rgba(245,158,11,.35),inset 0 0 12px rgba(245,158,11,.15)}
+#walletBal{font-size:15px;line-height:1;display:inline-flex;align-items:center;gap:5px}
+#walletBal small{font-size:11.5px;line-height:1}
+#flowerBadge{height:34px;padding:0 13px;font-size:13.5px;letter-spacing:.5px;gap:6px}
+#flowerBadge svg{width:16px;height:16px;flex:none;display:block}
+#flowerBadge span{display:inline-flex;align-items:center;line-height:1}
+#levelLine{margin-left:auto;min-height:0}
+#levelBadge{display:inline-flex;align-items:center;height:34px;padding:0 13px;
+ font-size:13.5px;line-height:1;border-radius:999px}
+.walletSub{display:flex;align-items:center;gap:8px;min-width:0}
+#todayEarned{font-size:11.5px;font-weight:900;color:#fcd34d;white-space:nowrap;line-height:1.3}
+#todayEarned.full{color:#4ade80}
+.walletSub #expText{margin-left:auto}
+#expTrack{width:100%}
+#wrongBadge{position:absolute;top:-8px;right:-6px;z-index:3;min-width:24px;height:24px;
+ padding:0 7px;border-radius:999px;display:none;align-items:center;justify-content:center;
+ font-size:13px;font-weight:900;color:#fff;background:linear-gradient(140deg,#fb7185,#e11d48);
+ border:2px solid rgba(255,255,255,.85);box-shadow:0 0 16px rgba(244,63,94,.8);letter-spacing:0}
+#wrongBadge.show{display:inline-flex}
+.cardProg{display:block;margin-top:5px;font-size:11.5px;font-weight:900;letter-spacing:.3px;
+ color:#7dd3fc;text-shadow:0 0 10px rgba(56,189,248,.8);white-space:nowrap;line-height:1.35}
+.cardProg .starN{color:#fde68a}
+#dogProg{position:absolute;left:20px;bottom:calc(var(--sab) + 198px);z-index:7;width:196px;
+ padding:9px 13px 10px;border-radius:16px;background:rgba(8,16,48,.72);
+ border:1.5px solid rgba(244,114,182,.55);box-shadow:0 0 20px rgba(236,72,153,.35);
+ backdrop-filter:blur(4px);pointer-events:none}
+#dogProg .dpTop{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;
+ color:#fff;letter-spacing:.5px;line-height:1.3;white-space:nowrap}
+#dogProg .dpTop .dpNext{margin-left:auto;font-size:11px;color:#f9a8d4}
+#dogProg .dpTrack{height:8px;border-radius:99px;background:rgba(80,30,70,.65);
+ overflow:hidden;margin-top:7px}
+#dogProg .dpFill{height:100%;width:0;border-radius:99px;transition:width .4s;
+ background:linear-gradient(92deg,#f472b6,#fb923c,#fde047);box-shadow:0 0 10px rgba(244,114,182,.9)}
+#dogProg .dpSub{margin-top:6px;font-size:11px;font-weight:800;color:#c7dcf5;
+ line-height:1.35;white-space:nowrap}
+@media (max-width:560px){
+ .walletRow{gap:6px}
+ .statPill,#flowerBadge,#levelBadge{height:30px;padding:0 9px;font-size:11.5px;gap:4px}
+ .statPill .coinIcon{width:18px;height:18px;font-size:10.5px}
+ #walletBal{font-size:13px}
+ #flowerBadge svg{width:13px;height:13px}
+ #todayEarned{font-size:10.5px}
+ #dogProg{left:12px;bottom:calc(var(--sab) + 152px);width:148px;padding:7px 10px 8px}
+ #dogProg .dpTop{font-size:11.5px}
+ #dogProg .dpTop .dpNext{display:none}
+ #dogProg .dpSub{font-size:10px}
+ .cardProg{font-size:10.5px}
+}
+@media (orientation:portrait) and (min-width:561px){
+ /* 竖屏卡片加进度行后略增高，标签与进度不挤开始玩 */
+ #cards .card:not(.soon),#cards .card.soon{height:116px;min-height:116px}
+}
+@media (min-width:901px) and (min-height:561px){
+ /* 横屏卡窄：进度行左移到图标下方，不被右下角开始玩按钮压住 */
+ #cards .card:not(.soon) .cardProg{font-size:11px;width:max-content;
+  transform:translateX(-72px)}
+}
 </style>
 
 </head>
@@ -1188,6 +1253,11 @@ body.scratchOpen #app *{animation-play-state:paused!important}
       <button type="button" data-player="anan" class="sel">安安</button>
       <button type="button" data-player="dad">爸爸</button>
     </div>
+    <div id="dogProg" aria-label="大狗进化进度">
+      <div class="dpTop"><span id="dpStage">幼犬</span><span class="dpNext" id="dpNext"></span></div>
+      <div class="dpTrack"><div class="dpFill" id="dpFill"></div></div>
+      <div class="dpSub" id="dpSub"></div>
+    </div>
     <div id="namePlate">
       <div class="en" id="nameEn">ANAN</div>
       <div class="cn" id="nameCn">安安</div>
@@ -1212,16 +1282,19 @@ body.scratchOpen #app *{animation-play-state:paused!important}
     </div>
 
     <div id="walletBar">
-      <span class="walletLeft"><span class="coinIcon">安</span><span id="walletBal">0 <small>安安币</small></span></span>
-      <div id="flowerBadge" title="小花花"></div>
-      <div id="levelLine"><span id="levelBadge">Lv.1 新手</span><span id="expText">经验 0</span></div>
+      <div class="walletRow">
+        <span class="statPill" id="coinPill"><span class="coinIcon">安</span><span id="walletBal">0 <small>安安币</small></span></span>
+        <div class="statPill" id="flowerBadge" title="小花花"></div>
+        <div id="levelLine"><span id="levelBadge">Lv.1 新手</span></div>
+      </div>
+      <div class="walletSub"><span id="todayEarned">今日答题赚 0/120</span><span id="expText">经验 0</span></div>
       <div id="expTrack"><div id="expFill"></div></div>
     </div>
 
     <div id="homeRadar"></div>
 
     <div id="actionRow">
-      <button class="actBtn" id="quizBtn" type="button">答题赚钱<small id="quizBtnSub">答对 3 安安币</small></button>
+      <button class="actBtn" id="quizBtn" type="button">答题赚钱<small id="quizBtnSub">答对 3 安安币</small><span id="wrongBadge" title="错题待复习"></span></button>
       <button class="actBtn" id="scratchBtn" type="button">刮刮乐<small id="scratchBtnSub">今天还能刮 5 张</small></button>
       <button class="actBtn" id="achBtn" type="button">成就墙<small id="achBtnSub">徽章 0 / 13</small></button>
     </div>
@@ -1570,7 +1643,7 @@ body.scratchOpen #app *{animation-play-state:paused!important}
 /* ===== 安安游戏大厅（正式版 V1.8）=====
    正式版发布路径 /anan-game-hub/；游戏注册表加一行即可挂新游戏。 */
 const PREVIEW = false;              // 正式版：点游戏真跳转
-const HUB_VERSION = "1.9.8";
+const HUB_VERSION = "1.9.9";
 const ROSTER_KEY = "anan.shared.roster.v1";
 const PARENT_KEY = "anan.shared.parent.v1";
 const GAMES = [
@@ -1681,6 +1754,7 @@ $("cards").innerHTML = GAMES.map(g => `
     <img class="bg" src="${g.bg}" alt=""><span class="shade"></span><span class="edge"></span>
     <img class="icon" src="${g.icon}" alt="">
     <span class="txt"><h2>${g.name}</h2><p>${g.desc}</p>
+      <span class="cardProg" data-prog="${g.id}" hidden></span>
       <span class="tags">${(g.tags || []).map(t=>`<span class="tag">${t}</span>`).join("")}</span></span>
     <span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg>开始玩</span>
   </button>`).join("") + [1,2,3].map(i => `
@@ -2447,6 +2521,35 @@ function addCoins(amt, reason){
   saveWallet(); saveQuiz(); renderWallet();
   return amt;
 }
+
+/* V1.9.9 错题角标：待复习错题数，0 时隐藏 */
+function renderWrongBadge(){
+  const b = $("wrongBadge"); if (!b) return;
+  const n = Object.keys(quiz.wrong || {}).length;
+  b.textContent = n > 99 ? "99+" : String(n);
+  b.classList.toggle("show", n > 0);
+  b.title = n > 0 ? "有 " + n + " 道错题待复习，点答题赚钱进错题本" : "";
+}
+/* V1.9.9 游戏卡进度：只读游戏存档（同域名），读不到就隐藏不报错 */
+function renderGameProgress(){
+  document.querySelectorAll("[data-prog]").forEach(el => {
+    let txt = "";
+    if (el.dataset.prog === "stardefense") {
+      try {
+        const sv = JSON.parse(store.get("anan.stardefense.v1") || "null");
+        if (sv && typeof sv === "object") {
+          const un = Math.max(1, Math.min(30, Math.round(sv.unlocked) || 1));
+          const stars = sv.stars && typeof sv.stars === "object"
+            ? Object.values(sv.stars).reduce((a, v) =>
+                a + (Number.isFinite(v) ? Math.max(0, Math.min(3, v)) : 0), 0) : 0;
+          txt = "已解锁 " + un + "/30 关 · 共 " + stars + " 颗星";
+        }
+      } catch(e){}
+    }
+    el.textContent = txt;
+    el.hidden = !txt;
+  });
+}
 function renderWallet(){
   rollDay();
   $("walletBal").innerHTML = wallet.balance + " <small>安安币</small>";
@@ -2462,6 +2565,15 @@ function renderWallet(){
   $("quizBtnSub").textContent = quiz.daily.earned >= DAILY_COIN_CAP
     ? "今日已赚满"
     : "今日 " + quiz.daily.earned + "/" + DAILY_COIN_CAP;
+  const te = $("todayEarned");
+  if (te) {
+    te.textContent = quiz.daily.earned >= DAILY_COIN_CAP
+      ? "今日答题已赚满 " + DAILY_COIN_CAP + "/" + DAILY_COIN_CAP
+      : "今日答题赚 " + quiz.daily.earned + "/" + DAILY_COIN_CAP;
+    te.classList.toggle("full", quiz.daily.earned >= DAILY_COIN_CAP);
+  }
+  try { renderWrongBadge(); } catch(e){}
+  try { renderGameProgress(); } catch(e){}
   const left = Math.max(0, scratchDailyMax() - quiz.scratch.count);
   $("scratchBtnSub").textContent = quiz.scratch.enabled === false
     ? "家长已关闭" : "还可刮 " + left + " 张";
@@ -3230,6 +3342,24 @@ function applyDogStage(){
 function renderDogBtn(){
   const el = $("dogBtnSub");
   if (el) el.textContent = dogStage().name + " ♥" + dog.intimacy;
+  renderDogProg();
+}
+/* V1.9.9 首页大狗进化进度条（人物/大狗旁） */
+function renderDogProg(){
+  const box = $("dogProg"); if (!box) return;
+  const s = dogStage(), n = nextStage();
+  $("dpStage").textContent = s.name;
+  if (n) {
+    $("dpNext").textContent = "→ " + n.name;
+    $("dpFill").style.width =
+      Math.min(100, dog.intimacy / n.needIntim * 100) + "%";
+    $("dpSub").textContent = "亲密度 " + dog.intimacy + "/" + n.needIntim +
+      " · 需 Lv." + n.needLv + (canEvolve() ? " · 可以进化啦" : "");
+  } else {
+    $("dpNext").textContent = "完全体";
+    $("dpFill").style.width = "100%";
+    $("dpSub").textContent = "亲密度 " + dog.intimacy + " · 守护犬完全体";
+  }
 }
 function nextStage(){ return DOG_STAGES[dog.stage] || null; }
 function canEvolve(){
