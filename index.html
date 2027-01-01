@@ -543,8 +543,10 @@ input[type=password]:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 16
 #quizProgFill{height:100%;width:0;background:linear-gradient(90deg,#34f5a5,#22d3ee);transition:width .35s ease}
 #passageBox{margin-top:15px;background:rgba(13,24,66,.66);border:1.5px solid rgba(96,165,250,.32);
  border-radius:15px;padding:14px 16px;font-size:15.5px;line-height:1.75;color:#dbeafe;font-weight:600;
- max-height:220px;overflow-y:auto}
-#passageBox svg{max-width:100%;height:auto}
+ max-height:260px;overflow-y:auto}
+#passageBox svg{display:block;width:min(100%,360px);height:auto;max-height:240px;margin:2px auto}
+#passageBox table{border-collapse:collapse;margin:4px auto}
+#passageBox td,#passageBox th{padding:4px 10px}
 #questionText{margin-top:16px;font-size:21px;font-weight:900;line-height:1.55;color:#fff}
 #optGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:17px}
 .optBtn{display:flex;align-items:center;gap:11px;text-align:left;padding:15px 14px;border-radius:15px;
@@ -1568,7 +1570,7 @@ body.scratchOpen #app *{animation-play-state:paused!important}
 /* ===== 安安游戏大厅（正式版 V1.8）=====
    正式版发布路径 /anan-game-hub/；游戏注册表加一行即可挂新游戏。 */
 const PREVIEW = false;              // 正式版：点游戏真跳转
-const HUB_VERSION = "1.9.7";
+const HUB_VERSION = "1.9.8";
 const ROSTER_KEY = "anan.shared.roster.v1";
 const PARENT_KEY = "anan.shared.parent.v1";
 const GAMES = [
@@ -2731,6 +2733,36 @@ function esc(s){
   return String(s).replace(/[&<>"']/g, c =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+
+/* 题库 passage 白名单净化：只允许图示 SVG 与简单排版标签，剥掉脚本/事件/链接 */
+function sanitizePassage(html){
+  const TAGS=new Set(["svg","g","defs","line","circle","ellipse","rect","polygon","polyline","path","text","tspan","lineargradient","radialgradient","stop","table","thead","tbody","tr","th","td","div","span","p","b","strong","i","em","br","ul","ol","li"]);
+  const ATTRS=new Set(["viewbox","role","aria-label","x","y","x1","y1","x2","y2","cx","cy","r","rx","ry","width","height","points","d","fill","stroke","stroke-width","stroke-linecap","stroke-linejoin","stroke-dasharray","opacity","fill-opacity","stroke-opacity","font-size","font-weight","font-family","text-anchor","transform","offset","stop-color","stop-opacity","border","colspan","rowspan","align","valign"]);
+  const doc=new DOMParser().parseFromString(String(html||""),"text/html");
+  const walk=node=>{
+    [...node.childNodes].forEach(ch=>{
+      if(ch.nodeType===3) return;
+      if(ch.nodeType!==1){ ch.remove(); return; }
+      const tag=ch.tagName.toLowerCase();
+      if(!TAGS.has(tag)){ ch.replaceWith(document.createTextNode(ch.textContent||"")); return; }
+      [...ch.attributes].forEach(a=>{
+        const n=a.name.toLowerCase();
+        if(n==="style"){
+          /* 只保留图示排版用的安全样式 */
+          const ok=a.value.split(";").map(s=>s.trim()).filter(s=>/^(width|max-width|display|margin|text-align|font-size|font-weight|letter-spacing)\s*:\s*[\w%.\s-]+$/.test(s));
+          if(ok.length) ch.setAttribute("style",ok.join(";")); else ch.removeAttribute("style");
+        } else if(!ATTRS.has(n)) ch.removeAttribute(a.name);
+      });
+      walk(ch);
+    });
+  };
+  walk(doc.body);
+  return doc.body.innerHTML;
+}
+function renderPassage(el,passage){
+  if(passage){ el.innerHTML=sanitizePassage(passage); el.classList.remove("hidden"); }
+  else { el.innerHTML=""; el.classList.add("hidden"); }
+}
 function shuffle(arr){
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -2787,8 +2819,7 @@ function showQuestion(){
   $("streakBox").textContent = quiz.curStreak >= 2 ? "连对 " + quiz.curStreak + " 题" : "";
   $("quizProgFill").style.width = (round.idx / round.list.length * 100) + "%";
   const pb = $("passageBox");
-  if (q.passage) { pb.innerHTML = q.passage; pb.classList.remove("hidden"); }
-  else { pb.innerHTML = ""; pb.classList.add("hidden"); }
+  renderPassage(pb, q.passage);
   $("questionText").textContent = "第 " + (round.idx + 1) + " / " + round.list.length + " 题：" + q.q;
   $("optGrid").innerHTML = order.map((o, i) =>
     `<button class="optBtn" type="button" data-opt="${i}">
