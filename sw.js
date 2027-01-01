@@ -1,7 +1,7 @@
-/* 安安游戏大厅离线缓存 V1.9.4
+/* 安安游戏大厅离线缓存 V1.9.5
    作用域：大厅自身路径 /anan-game-hub/（注册时默认），不控制其他游戏页面。
    激活时只清自己 anan-hub- 前缀的旧缓存，绝不删同域名其他游戏的缓存。 */
-const CACHE = "anan-hub-v1.9.4";
+const CACHE = "anan-hub-v1.9.5";
 const CORE = [
   "./",
   "index.html",
@@ -11,7 +11,8 @@ const CORE = [
   "icon-512.png",
   "icon-maskable-512.png",
   "favicon.ico",
-  "favicon.png"
+  "favicon.png",
+  "assets/game-stardefense.png"
 ];
 
 self.addEventListener("install", e => {

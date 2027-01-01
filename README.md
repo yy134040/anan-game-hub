@@ -4,14 +4,15 @@
 
 - 固定链接：https://yy134040.github.io/anan-game-hub/
 - 用法：iPad Safari 打开链接 → 分享 → 添加到主屏幕；之后点桌面图标全屏进大厅，联网打开一次后断网也能进（离线缓存）。
-- 游戏区目前预留空位，以后按大厅框架做的新游戏挂进来（同域名跳转，带 `?from=hub`）；存档与名单都在本机浏览器存储里，更新大厅不会丢。大厅内置答题赚钱（答对一题 3 安安币）、刮刮乐、等级/成就、收藏图鉴、班级排行榜、大狗养成进化（幼犬→守护犬）、家长现实奖励兑换。
+- 游戏区已挂第一个大厅框架游戏《安安星际防线》（V1.9.5 起，卡片点进 https://yy134040.github.io/anan-star-defense/ ），其余为空位，以后新游戏同样挂进来（同域名跳转，带 `?from=hub`）；存档与名单都在本机浏览器存储里，更新大厅不会丢。大厅内置答题赚钱（答对一题 3 安安币）、刮刮乐、等级/成就、收藏图鉴、班级排行榜、大狗养成进化（幼犬→守护犬）、家长现实奖励兑换。星际防线的科目锁定/声音默认/重置进度在爸爸大厅家长中心「开关设置」里调。
 
 ## 共用数据（本机 localStorage，同域名游戏直接读）
 
 | 键 | 内容 |
 | --- | --- |
 | `anan.shared.roster.v1` | 同学名单（家长设置导入 JSON/粘贴，只存本机，不上传、不进游戏文件） |
-| `anan.shared.outfit.v1` | 换装间选的服装 id（进游戏就是选的服装） |
+| `anan.shared.outfit.v1` | 安安选的服装 id（兼容旧游戏，进游戏就是选的服装） |
+| `anan.shared.players.v1` | 玩家切换（安安/爸爸当前玩家 + 两人各自选的服装） |
 | `anan.shared.flowers.v2` | 荣誉小花花数量 0–50（家长控制调节，默认 15） |
 | `anan.shared.assets.v1` | 导入的主角资产包 manifest（无记录时用大厅自带资产包） |
 | `anan.shared.parent.v1` | 家长密码的加盐哈希（明文不保存） |
@@ -22,6 +23,7 @@
 | `anan.shared.rewards.v1` | 家长现实奖励（奖励列表/兑换核销记录） |
 | `anan.shared.playtime.v1` | 游戏时长提醒设置（开关/分钟） |
 | `anan.shared.rank.v1` | 班级排行榜开关 |
+| `anan.shared.gamecfg.stardefense.v1` | 星际防线家长控制：`{subjectLock:"混合"/"语文"/"数学"/"英语", soundDefault:true/false, resetToken:"重置令牌"}`，游戏启动时读；resetToken 变化时游戏清进度 |
 
 课本内容：题库由家长在设置里导入（和同学名单一样，只存本机），大厅不内嵌题目；换学期/换课本导入新题库文件即可，不用更新大厅。当前题库文件为三年级上册语数英 1252 题（语文统编/人教、数学北师大、英语 PEP），导入一次长期使用。
 
@@ -41,7 +43,7 @@
 
 ## 主角资产包调用
 
-安安（人物）和守护大狗的动作图、8 套服装在 `assets/character/`，清单 `assets/character/manifest.json`。
+安安、爸爸（墨镜短发，成年单独 8 套服装在 `dad-outfits/`，走路帧 `dad-walk-*` 为特种指挥官成年版）和守护大狗的动作图、8 套服装在 `assets/character/`，清单 `assets/character/manifest.json`。
 
 - 在线游戏（同域名）：启动时 fetch `/anan-game-hub/assets/character/manifest.json`，按动作名/服装 id 取图；服装 id 读 `anan.shared.outfit.v1`，读不到默认 `neon`（蓝紫战术）。资产更新一处，所有游戏同步。
 - 离线单文件游戏：构建时从资产包拷入所需图片内嵌，同样按 id 切换。

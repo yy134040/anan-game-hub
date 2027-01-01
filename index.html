@@ -1051,6 +1051,57 @@ body.scratchOpen #app *{animation-play-state:paused!important}
  #cards{flex:1;overflow-y:auto;min-height:0;overscroll-behavior:auto;
   padding-bottom:16px}
 }
+
+/* ---------- V1.9.5 星际防线游戏卡 + 家长中心游戏控制 ---------- */
+/* 星际防线卡：星核青蓝主题（与 adv 蓝紫、squad 青绿区分） */
+.card.star{border-color:rgba(56,189,248,.62);background:rgba(4,20,52,.58);
+ box-shadow:0 0 24px rgba(14,165,233,.34),0 14px 30px rgba(0,0,0,.42),inset 0 0 30px rgba(2,132,199,.16)}
+.card.star:hover,.card.star:active{box-shadow:0 0 38px rgba(56,189,248,.72),0 14px 30px rgba(0,0,0,.42),inset 0 0 36px rgba(14,165,233,.30)}
+.card.star .shade{background:linear-gradient(92deg,rgba(2,10,38,.82),rgba(4,24,66,.52) 58%,rgba(8,47,73,.12))}
+.card.star .edge{background:linear-gradient(180deg,#7dd3fc,#38bdf8,#2563eb);box-shadow:0 0 18px rgba(56,189,248,.95)}
+.card.star:after{background-image:linear-gradient(90deg,transparent,#bae6fd,#38bdf8,transparent)}
+.card.star .icon{border-color:rgba(186,230,253,.9);box-shadow:0 0 22px rgba(56,189,248,.65),0 10px 22px rgba(0,0,0,.5)}
+.card.star h2{text-shadow:0 0 14px rgba(125,211,252,.9),0 3px 14px rgba(0,0,0,.7)}
+.card.star .tag{background:rgba(56,189,248,.16);color:#bae6fd;border:1px solid rgba(125,211,252,.55)}
+.card.star .play{background-image:linear-gradient(92deg,#38bdf8,#2563eb,#7dd3fc,#38bdf8);color:#eff6ff}
+@media (min-width:561px) and (min-height:561px){
+ /* iPad 两列：真游戏卡与空位卡同高 112px，行高一致不半切；
+    开始玩按钮落右下角，标题/简介占满图标右侧宽度不被挤压 */
+ #cards .card:not(.soon){height:112px;padding:12px 14px;gap:9px;align-items:flex-start}
+ #cards .card:not(.soon) .icon{width:46px;height:46px;border-radius:13px;margin-top:2px}
+ #cards .card:not(.soon) h2{font-size:15.5px;letter-spacing:0;white-space:normal;line-height:1.3}
+ #cards .card:not(.soon) p{font-size:11px;white-space:normal;line-height:1.45}
+ #cards .card:not(.soon) .tags{display:none}
+ #cards .card:not(.soon) .play{position:absolute;right:11px;bottom:10px;
+  font-size:13px;padding:8px 13px;letter-spacing:1px;gap:5px}
+ #cards .card.soon{min-height:112px;height:112px}
+}
+@media (min-width:901px) and (min-height:561px){
+ /* iPad 横屏卡片更宽：图标/标题放大一号 */
+ #cards .card:not(.soon){gap:12px;padding:12px 16px}
+ #cards .card:not(.soon) .icon{width:58px;height:58px;border-radius:16px}
+ #cards .card:not(.soon) h2{font-size:19px}
+ #cards .card:not(.soon) p{font-size:12.5px}
+}
+@media (max-width:560px){
+ /* 手机：真游戏卡与空位卡同高，标题完整显示、简介换行不截断 */
+ #cards .card:not(.soon){height:104px}
+ #cards .card.soon{min-height:104px}
+ #cards .card:not(.soon) p{line-height:1.45}
+}
+/* 家长中心：星际防线控制（科目锁定/声音默认/重置进度） */
+.cfgLab{margin-top:14px;font-size:14px;font-weight:900;color:#b9d4f2;letter-spacing:.5px}
+.cfgRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.cfgBtn{flex:1 1 0;min-width:64px;padding:11px 4px;border-radius:12px;font-size:15px;font-weight:900;
+ letter-spacing:.5px;white-space:nowrap;color:#bfe0ff;background:rgba(16,32,76,.72);
+ border:1.5px solid rgba(103,232,249,.45)}
+.cfgBtn.sel{color:#04122e;background:linear-gradient(92deg,#22d3ee,#818cf8);border-color:transparent;
+ box-shadow:0 0 16px rgba(56,189,248,.55)}
+.cfgBtn:active{transform:scale(.97)}
+#sdResetBtn{flex:1 1 100%;min-width:0}
+@media (max-width:560px){
+ .cfgBtn{font-size:14px;padding:11px 2px;letter-spacing:0;min-width:56px}
+}
 </style>
 
 </head>
@@ -1276,6 +1327,26 @@ body.scratchOpen #app *{animation-play-state:paused!important}
       <div class="row" id="playtimeMins"></div>
     </div>
     <div class="sec" data-group="settings">
+      <h3>安安星际防线</h3>
+      <p>科目锁定后，游戏里答题只出这一科；混合为语数英都出。</p>
+      <div class="cfgLab">科目锁定</div>
+      <div class="cfgRow" id="sdSubjectRow" role="group" aria-label="星际防线科目锁定">
+        <button class="cfgBtn" type="button" data-sdsubject="混合">混合</button>
+        <button class="cfgBtn" type="button" data-sdsubject="语文">语文</button>
+        <button class="cfgBtn" type="button" data-sdsubject="数学">数学</button>
+        <button class="cfgBtn" type="button" data-sdsubject="英语">英语</button>
+      </div>
+      <div class="cfgLab">游戏声音（进游戏时默认）</div>
+      <div class="cfgRow" role="group" aria-label="星际防线声音默认">
+        <button class="cfgBtn" type="button" data-sdsound="on">声音开</button>
+        <button class="cfgBtn" type="button" data-sdsound="off">声音关</button>
+      </div>
+      <div class="cfgRow">
+        <button class="btn danger" id="sdResetBtn" type="button">重置星际防线进度</button>
+      </div>
+      <p id="sdCfgInfo" style="margin-top:10px"></p>
+    </div>
+    <div class="sec" data-group="settings">
       <h3>游戏更新</h3>
       <p id="updateState">联网检查更新，名单和存档不丢。</p>
       <div class="row"><button class="btn ghost" id="updateBtn2" type="button">检查更新</button></div>
@@ -1446,10 +1517,15 @@ body.scratchOpen #app *{animation-play-state:paused!important}
 /* ===== 安安游戏大厅（正式版 V1.8）=====
    正式版发布路径 /anan-game-hub/；游戏注册表加一行即可挂新游戏。 */
 const PREVIEW = false;              // 正式版：点游戏真跳转
-const HUB_VERSION = "1.9.4";
+const HUB_VERSION = "1.9.5";
 const ROSTER_KEY = "anan.shared.roster.v1";
 const PARENT_KEY = "anan.shared.parent.v1";
 const GAMES = [
+  { id:"stardefense", name:"安安星际防线", cls:"star",
+    desc:"守星核打外星怪，答题升级炮塔",
+    tags:["塔防", "语数英答题"],
+    icon:"assets/game-stardefense.png", bg:"assets/game-stardefense.png",
+    href:"https://yy134040.github.io/anan-star-defense/" },
   /* 以后按大厅框架做的新游戏，在这里加一行挂链接：
      { id:"xxx", name:"游戏名", desc:"一句话", tags:["语文"],
        icon:"assets/xxx.png", bg:"assets/xxx.webp", href:"/xxx/" } */
@@ -1483,7 +1559,64 @@ let toastTimer = 0;
 function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),2600); }
 
-/* ---------- 游戏区：旧游戏已撤下，只预留空位，新游戏做好了挂 GAMES 注册表 ---------- */
+/* ---------- V1.9.5 星际防线家长控制（只在爸爸大厅家长中心出现） ----------
+   共用键 anan.shared.gamecfg.stardefense.v1，游戏启动时读：
+   { subjectLock:"混合"|"语文"|"数学"|"英语", soundDefault:true|false,
+     resetToken:重置令牌（家长点重置时刷新，游戏见新令牌清进度） } */
+const SD_CFG_KEY = "anan.shared.gamecfg.stardefense.v1";
+const SD_SUBJECTS = ["混合", "语文", "数学", "英语"];
+function loadSdCfg(){
+  let c = null;
+  try { c = JSON.parse(store.get(SD_CFG_KEY) || "null"); } catch(e){}
+  if (!c || typeof c !== "object") c = {};
+  return {
+    subjectLock: SD_SUBJECTS.includes(c.subjectLock) ? c.subjectLock : "混合",
+    soundDefault: c.soundDefault !== false,
+    resetToken: (typeof c.resetToken === "string" || typeof c.resetToken === "number")
+      ? c.resetToken : ""
+  };
+}
+function saveSdCfg(cfg){ store.set(SD_CFG_KEY, JSON.stringify(cfg)); }
+function refreshStarDefenseCfg(){
+  const cfg = loadSdCfg();
+  document.querySelectorAll("[data-sdsubject]").forEach(b =>
+    b.classList.toggle("sel", b.dataset.sdsubject === cfg.subjectLock));
+  document.querySelectorAll("[data-sdsound]").forEach(b =>
+    b.classList.toggle("sel", (b.dataset.sdsound === "on") === cfg.soundDefault));
+  const info = $("sdCfgInfo");
+  if (info) info.textContent = "当前：科目" +
+    (cfg.subjectLock === "混合" ? "混合（语数英都出）" : "锁定" + cfg.subjectLock) +
+    "，进游戏声音默认" + (cfg.soundDefault ? "开" : "关") + "。";
+}
+document.querySelectorAll("[data-sdsubject]").forEach(b =>
+  b.addEventListener("click", () => {
+    const cfg = loadSdCfg();
+    cfg.subjectLock = b.dataset.sdsubject;
+    saveSdCfg(cfg); refreshStarDefenseCfg();
+    toast(cfg.subjectLock === "混合"
+      ? "星际防线科目：混合" : "星际防线科目已锁定：" + cfg.subjectLock);
+  }));
+document.querySelectorAll("[data-sdsound]").forEach(b =>
+  b.addEventListener("click", () => {
+    const cfg = loadSdCfg();
+    cfg.soundDefault = b.dataset.sdsound === "on";
+    saveSdCfg(cfg); refreshStarDefenseCfg();
+    toast("星际防线声音默认：" + (cfg.soundDefault ? "开" : "关"));
+  }));
+$("sdResetBtn").addEventListener("click", async () => {
+  const ok = await askConfirm(
+    "重置《安安星际防线》进度？关卡进度会清掉，下次进游戏从第一关重新开始。安安币、服装和大狗不受影响。",
+    "确认重置");
+  if (!ok) return;
+  const cfg = loadSdCfg();
+  cfg.resetToken = Date.now().toString(36) + "-" +
+    Math.random().toString(36).slice(2, 8);
+  saveSdCfg(cfg); refreshStarDefenseCfg();
+  toast("星际防线进度已重置，下次进游戏生效");
+});
+refreshStarDefenseCfg();
+
+/* ---------- 游戏区：GAMES 注册表真游戏卡 + 预留空位（共 4 格，iPad 两列 2×2） ---------- */
 $("cards").innerHTML = GAMES.map(g => `
   <button class="card ${g.cls || "adv"}" type="button" data-game="${g.id}">
     <img class="bg" src="${g.bg}" alt=""><span class="shade"></span><span class="edge"></span>
@@ -1491,7 +1624,7 @@ $("cards").innerHTML = GAMES.map(g => `
     <span class="txt"><h2>${g.name}</h2><p>${g.desc}</p>
       <span class="tags">${(g.tags || []).map(t=>`<span class="tag">${t}</span>`).join("")}</span></span>
     <span class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg>开始玩</span>
-  </button>`).join("") + [1,2,3,4].map(i => `
+  </button>`).join("") + [1,2,3].map(i => `
   <div class="card soon"><div class="plus">+</div>
     <span class="txt"><h2>新游戏敬请期待</h2><p>空位 ${i}</p></span>
   </div>`).join("");
@@ -3287,6 +3420,7 @@ function refreshParentV15(){
         toast("时长提醒设为 " + playCfg.minutes + " 分钟");
       }));
   }
+  try { refreshStarDefenseCfg(); } catch(e){}
 }
 $("rankToggle").addEventListener("click", () => {
   rankCfg.enabled = rankCfg.enabled === false;
