@@ -1102,6 +1102,42 @@ body.scratchOpen #app *{animation-play-state:paused!important}
 @media (max-width:560px){
  .cfgBtn{font-size:14px;padding:11px 2px;letter-spacing:0;min-width:56px}
 }
+
+/* ---------- V1.9.6 竖屏游戏卡防挤压 ----------
+   Jinlei iPad 实测：横屏没问题，竖屏星际防线卡说明文字和开始玩挤在一起。
+   根因：竖屏右栏只有约 380px，两列卡每张约 175px，图标+标题+说明+
+   右下角绝对定位的开始玩按钮必然重叠。修法：竖屏（及手机）游戏卡改
+   单列横条，图标/文字/开始玩横向排开互不压；横屏两列保持不变。 */
+@media (orientation:portrait) and (min-width:561px){
+ #cards{grid-template-columns:1fr;gap:12px}
+ #cards .card:not(.soon){height:104px;min-height:104px;padding:13px 15px 13px 18px;
+  gap:13px;align-items:center}
+ #cards .card:not(.soon) .icon{width:58px;height:58px;border-radius:16px;margin-top:0}
+ #cards .card:not(.soon) h2{font-size:19px;letter-spacing:.5px;white-space:nowrap}
+ #cards .card:not(.soon) p{font-size:13px;line-height:1.5;white-space:normal;
+  overflow:visible;text-overflow:clip}
+ #cards .card:not(.soon) .tags{display:flex}
+ #cards .card:not(.soon) .play{position:relative;right:auto;bottom:auto;flex:none;
+  font-size:14.5px;padding:11px 15px;letter-spacing:1.5px;gap:6px;white-space:nowrap}
+ #cards .card.soon{min-height:104px;height:104px;padding:14px 16px}
+ #cards .card.soon .plus{width:52px;height:52px;font-size:32px}
+ #cards .card.soon h2{font-size:19px;white-space:nowrap}
+ #cards .card.soon p{font-size:13px;white-space:nowrap}
+}
+@media (max-width:560px){
+ /* 手机同样防挤：说明换行完整显示，开始玩回到横排不压文字 */
+ #cards .card:not(.soon){height:auto;min-height:104px;align-items:center;gap:7px;
+  padding:11px 11px 11px 14px}
+ #cards .card:not(.soon) .icon{width:38px;height:38px;border-radius:11px}
+ #cards .card:not(.soon) h2{font-size:15px;white-space:normal;line-height:1.3}
+ #cards .card:not(.soon) p{font-size:11px;line-height:1.45;white-space:normal;
+  overflow:visible;text-overflow:clip}
+ #cards .card:not(.soon) .play{position:relative;right:auto;bottom:auto;flex:none;
+  font-size:11.5px;padding:8px 9px;letter-spacing:.5px;gap:3px;white-space:nowrap}
+ #cards .card.soon{min-height:104px;height:auto}
+ #cards .card.soon h2{white-space:normal;line-height:1.3}
+ #cards .card.soon p{white-space:normal}
+}
 </style>
 
 </head>
@@ -1517,7 +1553,7 @@ body.scratchOpen #app *{animation-play-state:paused!important}
 /* ===== 安安游戏大厅（正式版 V1.8）=====
    正式版发布路径 /anan-game-hub/；游戏注册表加一行即可挂新游戏。 */
 const PREVIEW = false;              // 正式版：点游戏真跳转
-const HUB_VERSION = "1.9.5";
+const HUB_VERSION = "1.9.6";
 const ROSTER_KEY = "anan.shared.roster.v1";
 const PARENT_KEY = "anan.shared.parent.v1";
 const GAMES = [
