@@ -834,6 +834,20 @@ body.scratchOpen #app *{animation-play-state:paused!important}
 #settingsView[data-tab="wallet"] .sec:not([data-group="wallet"]),
 #settingsView[data-tab="settings"] .sec:not([data-group="settings"]){display:none}
 .sec{margin-top:14px;padding:14px 15px}
+/* V1.9.7 检查更新结果列表（大厅+游戏逐项） */
+#updateList{list-style:none;margin:10px 0 2px;padding:0;display:none}
+#updateList.show{display:block}
+#updateList li{display:flex;align-items:center;gap:8px;padding:9px 11px;margin-top:7px;
+ border-radius:12px;background:rgba(16,32,76,.55);border:1.5px solid rgba(96,165,250,.3);
+ font-size:14px;font-weight:800;color:#dbeafe;line-height:1.45}
+#updateList .uName{flex:0 1 auto;min-width:0}
+#updateList .uVer{color:#93c5fd;white-space:nowrap}
+#updateList .uState{margin-left:auto;text-align:right;white-space:nowrap}
+#updateList li.ok .uState{color:#4ade80}
+#updateList li.new .uState{color:#fde68a}
+#updateList li.warn .uState{color:#fbbf24;white-space:normal}
+#updateList li.err .uState{color:#fca5a5;white-space:normal}
+#updateBtn2[disabled]{opacity:.55}
 .sec h3{font-size:16.5px}
 .sec p{font-size:13px;line-height:1.55}
 .limitCtl{display:inline-flex;align-items:center;gap:9px;margin-left:auto}
@@ -1384,8 +1398,9 @@ body.scratchOpen #app *{animation-play-state:paused!important}
     </div>
     <div class="sec" data-group="settings">
       <h3>游戏更新</h3>
-      <p id="updateState">联网检查更新，名单和存档不丢。</p>
-      <div class="row"><button class="btn ghost" id="updateBtn2" type="button">检查更新</button></div>
+      <p id="updateState">联网检查更新，大厅和游戏一起查，名单和存档不丢。</p>
+      <ul id="updateList" aria-live="polite"></ul>
+      <div class="row"><button class="btn ghost" id="updateBtn2" type="button">检查更新（大厅+游戏）</button></div>
     </div>
   </div>
 </div></div>
@@ -1553,7 +1568,7 @@ body.scratchOpen #app *{animation-play-state:paused!important}
 /* ===== 安安游戏大厅（正式版 V1.8）=====
    正式版发布路径 /anan-game-hub/；游戏注册表加一行即可挂新游戏。 */
 const PREVIEW = false;              // 正式版：点游戏真跳转
-const HUB_VERSION = "1.9.6";
+const HUB_VERSION = "1.9.7";
 const ROSTER_KEY = "anan.shared.roster.v1";
 const PARENT_KEY = "anan.shared.parent.v1";
 const GAMES = [
@@ -1561,10 +1576,16 @@ const GAMES = [
     desc:"守星核打外星怪，答题升级炮塔",
     tags:["塔防", "语数英答题"],
     icon:"assets/game-stardefense.png", bg:"assets/game-stardefense.png",
-    href:"https://yy134040.github.io/anan-star-defense/" },
+    href:"https://yy134040.github.io/anan-star-defense/",
+    /* 家长设置「检查更新」连游戏一起查：scope=游戏离线缓存作用域路径，
+       versionVar=游戏 index.html 里版本号变量名，cachePrefix=游戏缓存名前缀。
+       以后新游戏挂进来时照此填 update，检查更新自动带上它。 */
+    update:{ scope:"/anan-star-defense/", versionVar:"VERSION",
+             cachePrefix:"anan-star-defense-" } },
   /* 以后按大厅框架做的新游戏，在这里加一行挂链接：
      { id:"xxx", name:"游戏名", desc:"一句话", tags:["语文"],
-       icon:"assets/xxx.png", bg:"assets/xxx.webp", href:"/xxx/" } */
+       icon:"assets/xxx.png", bg:"assets/xxx.webp", href:"/xxx/",
+       update:{ scope:"/xxx/", versionVar:"VERSION", cachePrefix:"anan-xxx-" } } */
 ];
 const $ = id => document.getElementById(id);
 /* 安全存储：聊天预览等环境可能拦截 localStorage（访问即抛错），
@@ -1969,34 +1990,128 @@ $("pwLegacy").addEventListener("input", async () => {
     $("gateBtn").click();
 });
 
-/* ---------- 检查更新（正式版：联网比对线上版本） ---------- */
-async function checkUpdate(){
-  toast("正在联网检查新版本…");
+/* ---------- 检查更新（V1.9.7：大厅 + 全部挂载游戏一起查） ----------
+   每个目标：联网 fetch 线上 index.html?check= 拿真版本号（no-store，
+   且各 SW 对 ?check= 都不拦截），再对该作用域的离线缓存注册调 update()
+   触发新版下载激活。只清大厅自己 anan-hub- 前缀缓存（大厅有新版时），
+   游戏缓存由游戏自己的 SW 激活时清它自己的前缀；绝不碰存档/名单/题库。
+   新游戏在 GAMES 里填了 update 配置就会自动被一起检查。 */
+const UPDATE_TARGETS = [
+  { name:"安安游戏大厅", href:"index.html", scope:null,   /* null=大厅自身作用域 */
+    versionVar:"HUB_VERSION", cachePrefix:"anan-hub-", localVersion:HUB_VERSION, isHub:true },
+  ...GAMES.filter(g => g.update).map(g => ({
+    name:g.name, href:g.href, scope:g.update.scope,
+    versionVar:g.update.versionVar, cachePrefix:g.update.cachePrefix,
+    localVersion:null, isHub:false }))
+];
+function cachedVersion(keys, prefix){
+  /* 缓存名形如 anan-hub-v1.9.7 / anan-star-defense-v3.2，取最新一个版本号 */
+  const vs = keys.filter(k => k.startsWith(prefix))
+    .map(k => (k.slice(prefix.length).match(/^v?([\d.]+)$/) || [])[1]).filter(Boolean);
+  vs.sort((a,b) => a.split(".").map(Number).join(".").localeCompare(
+                     b.split(".").map(Number).join("."), undefined, {numeric:true}));
+  return vs.length ? vs[vs.length-1] : null;
+}
+async function checkOneUpdate(t){
+  const row = { name:t.name, version:null, state:"", cls:"" };
+  let online = null;
   try {
-    if ("serviceWorker" in navigator) {
-      const reg = await navigator.serviceWorker.getRegistration();
-      if (reg) await reg.update();
-    }
-    const res = await fetch("index.html?check=" + Date.now(), { cache: "no-store" });
+    const url = new URL(t.href, location.href);
+    url.searchParams.set("check", Date.now());
+    const res = await fetch(url.href, { cache:"no-store" });
     if (!res.ok) throw new Error("http " + res.status);
     const text = await res.text();
-    const m = text.match(/HUB_VERSION\s*=\s*"([\d.]+)"/);
-    const online = m ? m[1] : null;
-    if (online && online !== HUB_VERSION) {
-      toast("发现新版大厅 V" + online + "，正在更新…");
-      if ("caches" in window) {
+    const m = text.match(new RegExp(t.versionVar + "\\s*=\\s*\"([\\d.]+)\""));
+    online = m ? m[1] : null;
+  } catch(e){
+    row.state = "没检查成，可能是没联网；没网也能继续玩"; row.cls = "err";
+    return row;
+  }
+  row.version = online;
+  let reg = null;
+  try {
+    if ("serviceWorker" in navigator)
+      reg = await navigator.serviceWorker.getRegistration(
+        t.scope ? new URL(t.scope, location.origin).href : undefined);
+  } catch(e){}
+  if (!reg && !t.isHub) {
+    row.state = "未安装过（打开一次后可离线）"; row.cls = "warn";
+    return row;
+  }
+  let before = null;
+  try { if ("caches" in window) before = cachedVersion(await caches.keys(), t.cachePrefix); }
+  catch(e){}
+  try { if (reg) await reg.update(); } catch(e){}
+  /* 新版 SW 安装激活是异步的：等它把新缓存建好（skipWaiting 会直接激活），
+     最多等约 8 秒；期间出现新 worker 也算已更新。 */
+  let after = before, sawNewWorker = !!(reg && (reg.installing || reg.waiting));
+  let stable = 0;
+  for (let i = 0; i < 27; i++) {
+    try { if ("caches" in window) after = cachedVersion(await caches.keys(), t.cachePrefix); }
+    catch(e){}
+    if (reg && (reg.installing || reg.waiting)) sawNewWorker = true;
+    if (online && after === online) break;
+    if (!online && sawNewWorker) break;
+    /* 没有新 worker 且缓存版本稳定几轮 = 本来就是最新，不必等满 */
+    if (!(reg && (reg.installing || reg.waiting)) && after === before) {
+      if (++stable >= 3) break;
+    } else stable = 0;
+    await new Promise(r => setTimeout(r, 300));
+  }
+  const installedBefore = t.isHub ? t.localVersion : before;
+  if (online && installedBefore && online !== installedBefore) {
+    row.state = "已更新到 V" + online; row.cls = "new"; row.updated = true;
+  } else if (!online && sawNewWorker) {
+    row.state = "已更新"; row.cls = "new"; row.updated = true;
+  } else {
+    row.state = "已是最新版"; row.cls = "ok";
+    if (!row.version) row.version = installedBefore;
+  }
+  return row;
+}
+let updateChecking = false;
+async function checkUpdate(){
+  if (updateChecking) return;
+  updateChecking = true;
+  const btn = $("updateBtn2"), list = $("updateList");
+  btn.disabled = true; btn.textContent = "正在检查…";
+  list.className = "show";
+  list.innerHTML = UPDATE_TARGETS.map(t =>
+    `<li><span class="uName">${t.name}</span><span class="uState">检查中…</span></li>`).join("");
+  toast("正在联网检查大厅和游戏的新版本…");
+  const rows = [];
+  for (let i = 0; i < UPDATE_TARGETS.length; i++) {
+    const row = await checkOneUpdate(UPDATE_TARGETS[i]);
+    rows.push(row);
+    list.children[i].className = row.cls;
+    list.children[i].innerHTML =
+      `<span class="uName">${row.name}</span>` +
+      (row.version ? `<span class="uVer">V${row.version}</span>` : "") +
+      `<span class="uState">${row.state}</span>`;
+  }
+  btn.disabled = false; btn.textContent = "检查更新（大厅+游戏）";
+  updateChecking = false;
+  const hubRow = rows[0];
+  if (hubRow.updated) {
+    /* 大厅有新版：只清大厅自己前缀的缓存再刷新，游戏缓存/存档不动。
+       先让家长看清逐项结果，稍等再刷新。 */
+    toast("大厅已更新到 V" + hubRow.version + "，马上刷新…");
+    if ("caches" in window) {
+      try {
         const keys = await caches.keys();
         await Promise.all(keys.filter(k => k.startsWith("anan-hub-")).map(k => caches.delete(k)));
-      }
-      setTimeout(() => location.reload(), 900);
-    } else {
-      toast("已经是最新版啦（大厅 V" + HUB_VERSION + "）");
+      } catch(e){}
     }
-  } catch(e){
+    setTimeout(() => location.reload(), 2200);
+  } else if (rows.some(r => r.updated)) {
+    toast("游戏已更新，下次打开就是新版啦");
+  } else if (rows.every(r => r.cls === "err")) {
     toast("没检查成，可能是没联网；没网也能继续玩");
+  } else {
+    toast("检查完啦，结果看上面列表");
   }
 }
-$("updateState").textContent = "大厅版本 V" + HUB_VERSION + "。联网检查更新，名单和存档不丢。";
+$("updateState").textContent = "大厅版本 V" + HUB_VERSION + "。联网检查更新，大厅和游戏一起查，名单和存档不丢。";
 $("updateBtn2").addEventListener("click", checkUpdate);
 
 refreshRosterUI();
