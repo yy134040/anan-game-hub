@@ -4,7 +4,7 @@
 
 - 固定链接：https://yy134040.github.io/anan-game-hub/
 - 用法：iPad Safari 打开链接 → 分享 → 添加到主屏幕；之后点桌面图标全屏进大厅，联网打开一次后断网也能进（离线缓存）。
-- 游戏区已挂第一个大厅框架游戏《安安星际防线》（V1.9.5 起，卡片点进 https://yy134040.github.io/anan-star-defense/ ），其余为空位，以后新游戏同样挂进来（同域名跳转，带 `?from=hub`）；存档与名单都在本机浏览器存储里，更新大厅不会丢。大厅内置答题赚钱（答对一题 3 安安币）、刮刮乐、等级/成就、收藏图鉴、班级排行榜、大狗养成进化（幼犬→守护犬）、家长现实奖励兑换。星际防线的科目锁定/声音默认/重置进度在爸爸大厅家长中心「开关设置」里调。
+- 游戏区已挂第一个大厅框架游戏《安安星际防线》（V1.9.5 起，卡片点进 https://yy134040.github.io/anan-star-defense/ ），其余为空位，以后新游戏同样挂进来（同域名跳转，带 `?from=hub`）；存档与名单都在本机浏览器存储里，更新大厅不会丢。大厅内置答题赚钱（答对一题 3 安安币）、刮刮乐、等级/成就、收藏图鉴、班级排行榜、大狗养成进化（幼犬→守护犬）、家长现实奖励兑换。家长设置全部游戏通用一份：爸爸大厅家长中心「开关设置」的通用设置（科目锁定/单次时长/答题间隔/每日安安币上限/今日可玩/休息提醒）对所有游戏生效，各游戏进度重置和存档备份导出/导入也在那里。
 
 ## 共用数据（本机 localStorage，同域名游戏直接读）
 
@@ -15,15 +15,15 @@
 | `anan.shared.players.v1` | 玩家切换（安安/爸爸当前玩家 + 两人各自选的服装） |
 | `anan.shared.flowers.v2` | 荣誉小花花数量 0–50（家长控制调节，默认 15） |
 | `anan.shared.assets.v1` | 导入的主角资产包 manifest（无记录时用大厅自带资产包） |
-| `anan.shared.parent.v1` | 家长密码的加盐哈希（明文不保存） |
+| `anan.shared.parent.v1` | 家长密码加盐哈希（明文不保存）+ 通用设置 `{subject, playMinutes, quizCooldownMin, dailyCoinCap, canPlay, restTime, resetTokens:{stardefense, legend}}`，所有游戏只读这一份 |
 | `anan.shared.wallet.v1` | 安安币钱包（余额+流水；答题赚、刮刮乐中奖得，只能买高级货，不兑换普通货币） |
 | `anan.shared.questionbank.v1` | 题库（家长导入的 JSON 原文，只存本机；换课本换导入文件，不改大厅） |
 | `anan.shared.quiz.v1` | 答题状态（等级经验/成就/错题本/学科统计/刮刮乐开关、每日可刮张数与今日张数） |
 | `anan.shared.dog.v1` | 大狗养成（进化阶段 1幼犬→4守护犬/亲密度/已解锁形态） |
 | `anan.shared.rewards.v1` | 家长现实奖励（奖励列表/兑换核销记录） |
-| `anan.shared.playtime.v1` | 游戏时长提醒设置（开关/分钟） |
+| `anan.shared.playtime.v1` | 旧时长提醒设置（V1.11.0 起只读迁移到 parent 通用设置 playMinutes） |
 | `anan.shared.rank.v1` | 班级排行榜开关 |
-| `anan.shared.gamecfg.stardefense.v1` | 星际防线家长控制：`{subjectLock:"混合"/"语文"/"数学"/"英语", soundDefault:true/false, resetToken:"重置令牌"}`，游戏启动时读；resetToken 变化时游戏清进度 |
+| `anan.shared.gamecfg.stardefense.v1` | 旧星际防线控制键（V1.11.0 起科目迁到 parent 通用设置；重置时只写 `{resetToken}` 兼容旧版游戏清进度） |
 
 课本内容：题库由家长在设置里导入（和同学名单一样，只存本机），大厅不内嵌题目；换学期/换课本导入新题库文件即可，不用更新大厅。当前题库文件为三年级上册语数英 1252 题（语文统编/人教、数学北师大、英语 PEP），导入一次长期使用。
 
