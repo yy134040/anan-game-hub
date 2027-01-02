@@ -1,7 +1,7 @@
-/* 安安游戏大厅离线缓存 V1.11.0
+/* 安安游戏大厅离线缓存 V1.12.0
    作用域：大厅自身路径 /anan-game-hub/（注册时默认），不控制其他游戏页面。
    激活时只清自己 anan-hub- 前缀的旧缓存，绝不删同域名其他游戏的缓存。 */
-const CACHE = "anan-hub-v1.11.0";
+const CACHE = "anan-hub-v1.12.0";
 const CORE = [
   "./",
   "index.html",
@@ -19,7 +19,8 @@ const CORE = [
 self.addEventListener("install", e => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => c.addAll(CORE))
+      // 逐个容错：单个文件 404/失败只跳过它，不让整包离线缓存失败
+      .then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });

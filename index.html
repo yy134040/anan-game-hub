@@ -1497,6 +1497,87 @@ body.scratchOpen #app *{animation-play-state:paused!important}
       <p id="genCfgInfo" style="margin-top:12px"></p>
     </div>
     <div class="sec" data-group="settings">
+      <h3>各游戏设置 · 星际防线（货币/皮肤/物品）</h3>
+      <p>只管星际防线商店的开关、皮肤价格、答题安安币奖励、分类上架和每日花币上限；上面的通用设置仍对所有游戏生效。</p>
+      <div class="cfgLab">商店开关（关掉后游戏里进不了皮肤商店）</div>
+      <div class="cfgRow" role="group" aria-label="星际防线商店开关">
+        <button class="cfgBtn" type="button" data-gamecfg="star:shopEnabled" data-val="1">开</button>
+        <button class="cfgBtn" type="button" data-gamecfg="star:shopEnabled" data-val="0">关</button>
+      </div>
+      <div class="cfgLab">皮肤价格（商店里所有皮肤统一调价）</div>
+      <div class="cfgRow" role="group" aria-label="星际防线皮肤价格">
+        <button class="cfgBtn" type="button" data-gamecfg="star:priceMul" data-val="0.5">半价</button>
+        <button class="cfgBtn" type="button" data-gamecfg="star:priceMul" data-val="1">原价</button>
+        <button class="cfgBtn" type="button" data-gamecfg="star:priceMul" data-val="2">双倍</button>
+      </div>
+      <div class="cfgLab">答题安安币奖励（游戏里答对一题得多少）</div>
+      <div class="cfgRow" role="group" aria-label="星际防线答题奖励">
+        <button class="cfgBtn" type="button" data-gamecfg="star:rewardMul" data-val="1">1倍</button>
+        <button class="cfgBtn" type="button" data-gamecfg="star:rewardMul" data-val="2">双倍</button>
+      </div>
+      <div class="cfgLab">分类上架（亮着=上架，点一下切换上架/下架）</div>
+      <div class="cfgRow" role="group" aria-label="星际防线分类上架">
+        <button class="cfgBtn" type="button" data-gamecfg="star:cats.tower" data-val="1">炮塔皮肤</button>
+        <button class="cfgBtn" type="button" data-gamecfg="star:cats.core" data-val="1">星核皮肤</button>
+        <button class="cfgBtn" type="button" data-gamecfg="star:cats.dog" data-val="1">大狗装饰</button>
+        <button class="cfgBtn" type="button" data-gamecfg="star:cats.field" data-val="1">全场特效</button>
+      </div>
+      <div class="cfgLab">每日安安币消费上限（在星际防线里一天最多花多少）</div>
+      <div class="cfgRow" role="group" aria-label="星际防线每日消费上限">
+        <button class="cfgBtn" type="button" data-gamecfg="star:spendCap" data-val="0">不限</button>
+        <button class="cfgBtn" type="button" data-gamecfg="star:spendCap" data-val="60">60币</button>
+        <button class="cfgBtn" type="button" data-gamecfg="star:spendCap" data-val="120">120币</button>
+        <button class="cfgBtn" type="button" data-gamecfg="star:spendCap" data-val="200">200币</button>
+      </div>
+      <p id="starCfgInfo" style="margin-top:12px"></p>
+    </div>
+    <div class="sec" data-group="settings">
+      <h3>各游戏设置 · 安安传奇（货币/皮肤/物品）</h3>
+      <p>只管传奇商城的开关、价格、皮肤上架、安安币兑换和每日花币上限。传奇 V1.7.4 已接入，进传奇商城时按这里生效；只有每日消费上限传奇暂未接入，先存好。</p>
+      <div class="cfgLab">商城开关（关掉后传奇商城整页关闭）</div>
+      <div class="cfgRow" role="group" aria-label="传奇商城开关">
+        <button class="cfgBtn" type="button" data-gamecfg="legend:mallEnabled" data-val="1">开</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:mallEnabled" data-val="0">关</button>
+      </div>
+      <div class="cfgLab">商城价格倍率（单件/卷轴/皮肤等统一调价；整套价见下两行，不受倍率影响）</div>
+      <div class="cfgRow" role="group" aria-label="传奇商城价格倍率">
+        <button class="cfgBtn" type="button" data-gamecfg="legend:mallPriceMul" data-val="0.5">半价</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:mallPriceMul" data-val="1">原价</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:mallPriceMul" data-val="2">双倍</button>
+      </div>
+      <div class="cfgLab">天尊套整套价格（安安币，整套买时的价格）</div>
+      <div class="cfgRow" role="group" aria-label="传奇天尊套整套价格">
+        <button class="cfgBtn" type="button" data-gamecfg="legend:bundleTianzun" data-val="240">240币</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:bundleTianzun" data-val="480">480币</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:bundleTianzun" data-val="960">960币</button>
+      </div>
+      <div class="cfgLab">龙腾套整套价格（安安币，整套买时的价格）</div>
+      <div class="cfgRow" role="group" aria-label="传奇龙腾套整套价格">
+        <button class="cfgBtn" type="button" data-gamecfg="legend:bundleLongteng" data-val="480">480币</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:bundleLongteng" data-val="960">960币</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:bundleLongteng" data-val="1920">1920币</button>
+      </div>
+      <div class="cfgLab">皮肤物品上架（亮着=上架，点一下切换上架/下架）</div>
+      <div class="cfgRow" role="group" aria-label="传奇皮肤物品上架">
+        <button class="cfgBtn" type="button" data-gamecfg="legend:hidden.dog" data-val="1">金毛大狗皮肤</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:hidden.wing" data-val="1">金翼光环皮肤</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:hidden.skill" data-val="1">金焰技能皮肤</button>
+      </div>
+      <div class="cfgLab">安安币兑换（关掉后商城只能看不能买）</div>
+      <div class="cfgRow" role="group" aria-label="传奇安安币兑换">
+        <button class="cfgBtn" type="button" data-gamecfg="legend:exchangeEnabled" data-val="1">开</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:exchangeEnabled" data-val="0">关</button>
+      </div>
+      <div class="cfgLab">每日安安币消费上限（在传奇里一天最多花多少；传奇暂未接入，先存好）</div>
+      <div class="cfgRow" role="group" aria-label="传奇每日消费上限">
+        <button class="cfgBtn" type="button" data-gamecfg="legend:spendCap" data-val="0">不限</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:spendCap" data-val="60">60币</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:spendCap" data-val="120">120币</button>
+        <button class="cfgBtn" type="button" data-gamecfg="legend:spendCap" data-val="200">200币</button>
+      </div>
+      <p id="legendCfgInfo" style="margin-top:12px"></p>
+    </div>
+    <div class="sec" data-group="settings">
       <h3>各游戏进度重置</h3>
       <p>只清对应游戏的关卡/等级进度，安安币、服装、大狗和名单题库不受影响。</p>
       <div class="cfgRow">
@@ -1687,7 +1768,7 @@ body.scratchOpen #app *{animation-play-state:paused!important}
 /* ===== 安安游戏大厅（正式版 V1.8）=====
    正式版发布路径 /anan-game-hub/；游戏注册表加一行即可挂新游戏。 */
 const PREVIEW = false;              // 正式版：点游戏真跳转
-const HUB_VERSION = "1.11.0";
+const HUB_VERSION = "1.12.0";
 const ROSTER_KEY = "anan.shared.roster.v1";
 const PARENT_KEY = "anan.shared.parent.v1";
 const GAMES = [
@@ -1840,6 +1921,215 @@ document.querySelectorAll("[data-gen]").forEach(b =>
   }));
 refreshGenCfg();
 
+/* ---------- V1.12.0 各游戏设置（货币/皮肤/物品，家长中心） ----------
+   每游戏一份共享键，游戏端只读；合并写入保留未知字段（含 cats 里的）：
+   星际防线 anan.shared.game.star.v1 =
+     { shopEnabled:true|false, priceMul:0.5|1|2, rewardMul:1|2,
+       cats:{tower,core,dog,field:true|false}, spendCap:0|60|120|200 }
+   安安传奇 anan.shared.game.legend.v1（按传奇 V1.7.4 已发布 schema）=
+     { mallEnabled:true|false（false=商城整页关闭）,
+       mallPriceMul:0.5|1|2（商城统一倍率，prices 绝对价优先不受倍率影响）,
+       prices:{ "bundle:tianzun":240|480|960, "bundle:longteng":480|960|1920,
+                ...其它商品 id 绝对价原样保留 },
+       hidden:[下架商品 id]（皮肤 dog/wing/skill 不在 hidden=上架）,
+       exchangeEnabled:true|false（false=只能看不能买）,
+       spendCap:0|60|120|200（传奇暂未接入，先存好） }
+   spendCap 0 = 每日消费不限。键不存在/字段不合法时按默认值显示，
+   家长点任一项才落盘（连同其余字段的当前值一起写全）。
+   旧字段 shopEnabled/tianzunPrice/longtengPrice/skinsEnabled/coinExchange
+   读取时迁移到新 schema，下次落盘时删除；未知字段（含 listed、prices 里
+   其它商品 id、hidden 里其它 id）合并保留。 */
+const GAME_CFG_KEYS = { star:"anan.shared.game.star.v1",
+                        legend:"anan.shared.game.legend.v1" };
+const GAME_CFG_DEF = {
+  star:{ shopEnabled:true, priceMul:1, rewardMul:1,
+         cats:{ tower:true, core:true, dog:true, field:true }, spendCap:0 },
+  legend:{ mallEnabled:true, mallPriceMul:1, exchangeEnabled:true, spendCap:0 }
+};
+const GAME_CFG_OK = {
+  star:{ priceMul:[0.5, 1, 2], rewardMul:[1, 2], spendCap:[0, 60, 120, 200] },
+  legend:{ mallPriceMul:[0.5, 1, 2], spendCap:[0, 60, 120, 200] }
+};
+const GAME_CFG_BOOL = { star:["shopEnabled"],
+  legend:["mallEnabled", "exchangeEnabled"] };
+const LEGEND_SKINS = [["dog", "金毛大狗"], ["wing", "金翼光环"],
+                      ["skill", "金焰技能"]];
+/* 虚拟字段 -> [prices 商品 id, 价格档, 默认价, 旧字段名]（传奇支持整包 id） */
+const LEGEND_BUNDLES = {
+  bundleTianzun:["bundle:tianzun", [240, 480, 960], 480, "tianzunPrice"],
+  bundleLongteng:["bundle:longteng", [480, 960, 1920], 960, "longtengPrice"]
+};
+const LEGEND_OLD_FIELDS = ["shopEnabled", "tianzunPrice", "longtengPrice",
+                           "skinsEnabled", "coinExchange"];
+const STAR_CATS = [["tower", "炮塔皮肤"], ["core", "星核皮肤"],
+                   ["dog", "大狗装饰"], ["field", "全场特效"]];
+function rawGameCfg(game){
+  try { const c = JSON.parse(store.get(GAME_CFG_KEYS[game]) || "null");
+    if (c && typeof c === "object" && !Array.isArray(c)) return c; } catch(e){}
+  return {};
+}
+function legendBool(v, oldV){
+  const x = v !== undefined ? v : oldV;
+  if (x && typeof x === "object" && typeof x.enabled === "boolean")
+    return x.enabled;
+  return !(x === false || x === "false" || x === 0 || x === "0");
+}
+function loadLegendCfg(c){
+  const pricesRaw = c.prices && typeof c.prices === "object" &&
+    !Array.isArray(c.prices) ? c.prices : {};
+  const prices = Object.assign({}, pricesRaw);
+  Object.values(LEGEND_BUNDLES).forEach(([id, tiers, def, oldF]) => {
+    const raw = pricesRaw[id];
+    prices[id] = typeof raw === "number" && isFinite(raw) && raw >= 0
+      ? Math.round(raw)
+      : (tiers.includes(+c[oldF]) && oldF in c ? +c[oldF] : def);
+  });
+  const hidden = [];
+  if (Array.isArray(c.hidden)) c.hidden.forEach(x => {
+    const id = String(x); if (!hidden.includes(id)) hidden.push(id); });
+  if (c.skinsEnabled === false)
+    LEGEND_SKINS.forEach(([id]) => { if (!hidden.includes(id)) hidden.push(id); });
+  const mul = c.mallPriceMul;
+  return {
+    mallEnabled: legendBool(c.mallEnabled, c.shopEnabled),
+    mallPriceMul: typeof mul === "number" && isFinite(mul) && mul > 0 ? mul : 1,
+    prices, hidden,
+    exchangeEnabled: legendBool(c.exchangeEnabled, c.coinExchange),
+    spendCap: GAME_CFG_OK.legend.spendCap.includes(+c.spendCap) &&
+      "spendCap" in c ? +c.spendCap : 0
+  };
+}
+function loadGameCfg(game){
+  const c = rawGameCfg(game);
+  if (game === "legend") return loadLegendCfg(c);
+  const def = GAME_CFG_DEF[game], out = {};
+  GAME_CFG_BOOL[game].forEach(f => { out[f] = c[f] !== false; });
+  Object.keys(GAME_CFG_OK[game]).forEach(f => {
+    out[f] = GAME_CFG_OK[game][f].includes(+c[f]) && f in c ? +c[f] : def[f]; });
+  if (game === "star") {
+    const cats = c.cats && typeof c.cats === "object" && !Array.isArray(c.cats)
+      ? c.cats : {};
+    out.cats = {};
+    STAR_CATS.forEach(([k]) => { out.cats[k] = cats[k] !== false; });
+  }
+  return out;
+}
+function saveGameCfg(game, patch){
+  const raw = rawGameCfg(game);
+  if (game === "legend") {
+    const cur = loadLegendCfg(raw), p = patch || {};
+    const merged = Object.assign({}, raw, cur, p);
+    merged.prices = Object.assign({}, cur.prices, p.prices || {});
+    merged.hidden = Array.isArray(p.hidden) ? p.hidden.slice() : cur.hidden.slice();
+    LEGEND_OLD_FIELDS.forEach(f => delete merged[f]);
+    store.set(GAME_CFG_KEYS.legend, JSON.stringify(merged));
+    return merged;
+  }
+  const merged = Object.assign({}, raw, loadGameCfg(game), patch || {});
+  if (game === "star") merged.cats = Object.assign({},
+    (raw.cats && typeof raw.cats === "object" && !Array.isArray(raw.cats))
+      ? raw.cats : {},
+    loadGameCfg(game).cats, (patch && patch.cats) || {});
+  store.set(GAME_CFG_KEYS[game], JSON.stringify(merged));
+  return merged;
+}
+function refreshGameCfg(){
+  const cfgs = { star:loadGameCfg("star"), legend:loadGameCfg("legend") };
+  document.querySelectorAll("[data-gamecfg]").forEach(b => {
+    const [game, field] = b.dataset.gamecfg.split(":");
+    const cur = field.startsWith("cats.")
+      ? cfgs[game].cats[field.slice(5)]
+      : field.startsWith("hidden.")
+        ? !cfgs.legend.hidden.includes(field.slice(7))
+        : LEGEND_BUNDLES[field]
+          ? cfgs.legend.prices[LEGEND_BUNDLES[field][0]]
+          : cfgs[game][field];
+    const curStr = typeof cur === "boolean" ? (cur ? "1" : "0") : String(cur);
+    b.classList.toggle("sel", b.dataset.val === curStr);
+  });
+  const s = cfgs.star, si = $("starCfgInfo");
+  if (si) {
+    const on = STAR_CATS.filter(([k]) => s.cats[k]).map(([, n]) => n);
+    si.textContent = "当前：商店" + (s.shopEnabled ? "开" : "关") +
+      " · 皮肤" + (s.priceMul === 0.5 ? "半价" : s.priceMul === 2 ? "双倍" : "原价") +
+      " · 答题奖励" + (s.rewardMul === 2 ? "双倍" : "1倍") +
+      " · 上架" + (on.length ? on.join("/") : "无") +
+      " · 每日消费" + (s.spendCap ? "上限" + s.spendCap + "币" : "不限") + "。";
+  }
+  const l = cfgs.legend, li = $("legendCfgInfo");
+  if (li) {
+    const skinsOn = LEGEND_SKINS.filter(([id]) => !l.hidden.includes(id))
+      .map(([, n]) => n);
+    li.textContent = "当前：商城" + (l.mallEnabled ? "开" : "关") +
+      " · 价格" + (l.mallPriceMul === 0.5 ? "半价"
+        : l.mallPriceMul === 2 ? "双倍"
+        : l.mallPriceMul === 1 ? "原价" : l.mallPriceMul + "倍") +
+      " · 天尊整套" + l.prices["bundle:tianzun"] + "币" +
+      " · 龙腾整套" + l.prices["bundle:longteng"] + "币" +
+      " · 皮肤上架" + (skinsOn.length ? skinsOn.join("/") : "无") +
+      " · 安安币兑换" + (l.exchangeEnabled ? "开" : "关") +
+      " · 每日消费" + (l.spendCap ? "上限" + l.spendCap + "币" : "不限") +
+      "（每日消费上限传奇暂未接入）。";
+  }
+}
+const GAME_CFG_TOAST = {
+  "star:shopEnabled": v => "星际防线商店已" + (v ? "打开" : "关闭"),
+  "star:priceMul": v => "星际防线皮肤价格：" +
+    (v === 0.5 ? "半价" : v === 2 ? "双倍" : "原价"),
+  "star:rewardMul": v => "星际防线答题奖励：" + (v === 2 ? "双倍" : "1倍"),
+  "star:spendCap": v => v ? "星际防线每日消费上限设为 " + v + " 币"
+                           : "星际防线每日消费：不限",
+  "legend:mallEnabled": v => "传奇商城已" + (v ? "打开" : "关闭"),
+  "legend:mallPriceMul": v => "传奇商城价格：" +
+    (v === 0.5 ? "半价" : v === 2 ? "双倍" : "原价"),
+  "legend:bundleTianzun": v => "传奇天尊套整套价格设为 " + v + " 币",
+  "legend:bundleLongteng": v => "传奇龙腾套整套价格设为 " + v + " 币",
+  "legend:exchangeEnabled": v => "传奇安安币兑换已" +
+    (v ? "打开" : "关闭，商城只能看不能买"),
+  "legend:spendCap": v => (v ? "传奇每日消费上限设为 " + v + " 币"
+                             : "传奇每日消费：不限") +
+    "（传奇暂未接入，先存好）"
+};
+document.querySelectorAll("[data-gamecfg]").forEach(b =>
+  b.addEventListener("click", () => {
+    const [game, field] = b.dataset.gamecfg.split(":");
+    if (field.startsWith("cats.")) {
+      const k = field.slice(5);
+      const next = !loadGameCfg(game).cats[k];
+      saveGameCfg(game, { cats:{ [k]: next } });
+      refreshGameCfg();
+      const name = (STAR_CATS.find(([x]) => x === k) || [k, k])[1];
+      toast("星际防线" + name + "已" + (next ? "上架" : "下架"));
+      return;
+    }
+    if (field.startsWith("hidden.")) {
+      const id = field.slice(7), cur = loadGameCfg("legend").hidden;
+      const on = cur.includes(id);
+      saveGameCfg("legend",
+        { hidden: on ? cur.filter(x => x !== id) : cur.concat(id) });
+      refreshGameCfg();
+      const name = (LEGEND_SKINS.find(([x]) => x === id) || [id, id])[1];
+      toast("传奇" + name + "皮肤已" + (on ? "上架" : "下架"));
+      return;
+    }
+    if (LEGEND_BUNDLES[field]) {
+      const [pid, tiers] = LEGEND_BUNDLES[field], v = +b.dataset.val;
+      if (!tiers.includes(v)) return;
+      saveGameCfg("legend", { prices:{ [pid]: v } });
+      refreshGameCfg();
+      toast(GAME_CFG_TOAST["legend:" + field](v));
+      return;
+    }
+    const v = GAME_CFG_BOOL[game].includes(field)
+      ? b.dataset.val === "1" : +b.dataset.val;
+    if (!GAME_CFG_BOOL[game].includes(field) &&
+        !GAME_CFG_OK[game][field].includes(v)) return;
+    saveGameCfg(game, { [field]: v });
+    refreshGameCfg();
+    toast(GAME_CFG_TOAST[game + ":" + field](v));
+  }));
+refreshGameCfg();
+
 /* ---------- 各游戏进度重置（家长中心） ---------- */
 function newResetToken(){
   return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
@@ -1876,6 +2166,7 @@ const BACKUP_KEYS = [
   "anan.shared.wallet.v1", "anan.shared.questionbank.v1", "anan.shared.quiz.v1",
   "anan.shared.dog.v1", "anan.shared.rewards.v1", "anan.shared.playtime.v1",
   "anan.shared.rank.v1", "anan.shared.gamecfg.stardefense.v1",
+  "anan.shared.game.star.v1", "anan.shared.game.legend.v1",
   "anan.stardefense.v1", "anan.legend.formal.save.v1",
   "anan.legend.formal.save.backup.v1", "anan.legend.formal.wrong.v1"
 ];
@@ -3417,7 +3708,7 @@ function fmtWhen(t){
 }
 function refreshParentV14(){
   rollDay(); loadBank();
-  try { refreshGenCfg(); } catch(e){}
+  try { refreshGenCfg(); refreshGameCfg(); } catch(e){}
   $("parentBal").textContent = wallet.balance;
   $("ledgerList").innerHTML = wallet.ledger.length
     ? wallet.ledger.slice(0, 12).map(l =>
@@ -3946,7 +4237,7 @@ function refreshParentV15(){
         }
       }));
   }
-  try { refreshGenCfg(); } catch(e){}
+  try { refreshGenCfg(); refreshGameCfg(); } catch(e){}
 }
 $("rankToggle").addEventListener("click", () => {
   rankCfg.enabled = rankCfg.enabled === false;
